@@ -1,0 +1,2898 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="description" content="HORRORFLIX TICKETS - Platform pemesanan tiket bioskop online khusus film horor terbaru Langit Pictures 2026 dengan Manajer Poster & Katalog Interaktif." />
+  <title>HORRORFLIX TICKETS | Ultra Dark Horror Cinema</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --void-black: #050505;
+      --surface-dark: #0C0708;
+      --blood-maroon: #690000;
+      --neon-crimson: #FF1010;
+      --seat-avail: #10B981;
+      --seat-booked: #3F3F46;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--void-black);
+      color: #F4F4F5;
+      overflow-x: hidden;
+    }
+
+    .font-horror {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-horror-display {
+      font-family: 'Cinzel Decorative', serif;
+    }
+
+    /* Grain Sinematik Halus */
+    .cinema-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      opacity: 0.04;
+      background-image: radial-gradient(#ffffff 0.75px, transparent 0.75px);
+      background-size: 4px 4px;
+    }
+
+    /* Animasi Kabut & Asap Bergerak */
+    @keyframes fogSweepOne {
+      0% { transform: translate3d(-8%, -3%, 0) scale(1); opacity: 0.36; }
+      50% { transform: translate3d(7%, 4%, 0) scale(1.14); opacity: 0.62; }
+      100% { transform: translate3d(-8%, -3%, 0) scale(1); opacity: 0.36; }
+    }
+
+    @keyframes fogSweepTwo {
+      0% { transform: translate3d(6%, 3%, 0) scale(1.1); opacity: 0.25; }
+      50% { transform: translate3d(-8%, -4%, 0) scale(1); opacity: 0.54; }
+      100% { transform: translate3d(6%, 3%, 0) scale(1.1); opacity: 0.25; }
+    }
+
+    .fog-cloud-a {
+      animation: fogSweepOne 15s ease-in-out infinite;
+    }
+
+    .fog-cloud-b {
+      animation: fogSweepTwo 19s ease-in-out infinite;
+    }
+
+    /* Cahaya Merah Berkedip Halus */
+    @keyframes crimsonPulseFlicker {
+      0%, 100% { opacity: 1; text-shadow: 0 0 18px rgba(255, 16, 16, 0.85), 0 0 42px rgba(105, 0, 0, 0.95); }
+      46% { opacity: 0.95; }
+      48% { opacity: 0.45; text-shadow: none; }
+      50% { opacity: 1; text-shadow: 0 0 26px rgba(255, 16, 16, 0.95); }
+      81% { opacity: 0.92; }
+      82% { opacity: 0.55; }
+      83% { opacity: 1; }
+    }
+
+    .crimson-flicker {
+      animation: crimsonPulseFlicker 5.2s infinite;
+    }
+
+    /* Efek Glow Merah Neon & Darah */
+    .glow-neon {
+      box-shadow: 0 0 22px rgba(255, 16, 16, 0.38), 0 0 8px rgba(105, 0, 0, 0.9);
+    }
+
+    .glow-neon-hover:hover {
+      box-shadow: 0 14px 38px rgba(255, 16, 16, 0.4), 0 0 18px rgba(105, 0, 0, 0.95);
+    }
+
+    .glow-blood {
+      box-shadow: 0 12px 44px rgba(105, 0, 0, 0.52);
+    }
+
+    /* Intro Loader Dramatis */
+    @keyframes logoEmerge {
+      0% { opacity: 0; letter-spacing: 0.55em; filter: blur(12px); transform: scale(0.9); }
+      65% { opacity: 1; letter-spacing: 0.2em; filter: blur(0px); transform: scale(1.03); }
+      100% { opacity: 1; letter-spacing: 0.16em; filter: blur(0px); transform: scale(1); }
+    }
+
+    .intro-emerge {
+      animation: logoEmerge 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Layar Bioskop 3D Melengkung */
+    .cinema-screen-arc {
+      background: linear-gradient(180deg, rgba(255, 16, 16, 0.88) 0%, rgba(105, 0, 0, 0.16) 100%);
+      box-shadow: 0 16px 42px rgba(255, 16, 16, 0.45);
+      transform: perspective(260px) rotateX(-16deg);
+    }
+
+    /* Custom Scrollbar Ultra Dark */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #690000;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF1010;
+    }
+  </style>
+</head>
+<body class="bg-[#050505] text-zinc-100 antialiased selection:bg-[#FF1010] selection:text-white">
+
+  <!-- ==================== INTRO LOADING DRAMATIS HORRORFLIX ==================== -->
+  <div id="introLoader" class="fixed inset-0 z-50 bg-[#050505] flex flex-col items-center justify-center p-6 transition-opacity duration-700" aria-label="Memuat HORRORFLIX TICKETS">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(105,0,0,0.48)_0%,rgba(5,5,5,0.99)_72%)] pointer-events-none"></div>
+    <div class="relative text-center space-y-5 max-w-md">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#690000] to-[#FF1010] flex items-center justify-center glow-neon">
+        <svg class="w-9 h-9 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+          <circle cx="9.5" cy="11" r="1.3" fill="currentColor" />
+        </svg>
+      </div>
+      <div>
+        <p class="font-horror-display text-3xl sm:text-5xl font-black text-white intro-emerge crimson-flicker">
+          HORROR<span class="text-[#FF1010]">FLIX</span>
+        </p>
+        <p class="text-[11px] sm:text-xs font-bold tracking-[0.36em] text-red-300/80 uppercase mt-2">
+          LANGIT PICTURES 2026 &bull; STUDIO TEROR
+        </p>
+      </div>
+      <div class="w-52 h-1 mx-auto bg-[#1A0505] rounded-full overflow-hidden border border-[#690000]">
+        <div id="introProgressBar" class="h-full bg-[#FF1010] w-0 transition-all duration-1000"></div>
+      </div>
+      <button id="btnSkipIntro" type="button"
+        class="px-4 py-1.5 rounded-full bg-[#0C0708] hover:bg-[#690000]/60 border border-[#690000] text-[11px] font-bold tracking-widest uppercase text-zinc-300 hover:text-white transition-colors cursor-pointer">
+        Lewati Intro &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- Grain Sinematik, Kabut CSS, & Canvas Partikel Debu -->
+  <div class="cinema-grain" aria-hidden="true"></div>
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <div class="fog-cloud-a absolute -top-28 -left-28 w-[540px] h-[540px] rounded-full bg-[#690000]/32 blur-[125px]"></div>
+    <div class="fog-cloud-b absolute top-1/3 -right-32 w-[560px] h-[560px] rounded-full bg-[#690000]/26 blur-[130px]"></div>
+    <div class="fog-cloud-a absolute -bottom-32 left-1/4 w-[480px] h-[480px] rounded-full bg-[#FF1010]/12 blur-[120px]"></div>
+    <canvas id="dustCanvas" class="w-full h-full block"></canvas>
+  </div>
+
+  <!-- ==================== HEADER NAVIGASI RESPONSIF MOBILE-FIRST ==================== -->
+  <header class="sticky top-0 z-40 bg-[#050505]/92 backdrop-blur-md border-b border-[#690000]/65">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo HORRORFLIX TICKETS -->
+        <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#690000] to-[#FF1010] flex items-center justify-center glow-neon group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+              <circle cx="9.5" cy="11" r="1.2" fill="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-horror text-lg sm:text-xl font-black tracking-wider text-white block leading-none">
+              HORROR<span class="text-[#FF1010]">FLIX</span>
+            </span>
+            <span class="text-[10px] sm:text-[11px] font-bold tracking-[0.28em] text-red-300/75 uppercase block mt-0.5">
+              TICKETS CINEMA
+            </span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden lg:flex items-center gap-6" aria-label="Navigasi Utama">
+          <a href="#beranda" class="text-sm font-semibold text-zinc-200 hover:text-[#FF1010] transition-colors">Beranda</a>
+          <a href="#daftar-film" class="text-sm font-semibold text-zinc-200 hover:text-[#FF1010] transition-colors">Daftar Film</a>
+          <a href="#jadwal-section" class="text-sm font-semibold text-zinc-200 hover:text-[#FF1010] transition-colors">Jadwal</a>
+          <button id="btnNavTickets" type="button" class="text-sm font-semibold text-zinc-200 hover:text-[#FF1010] transition-colors cursor-pointer">
+            Tiket Saya
+          </button>
+          <a href="#tentang" class="text-sm font-semibold text-zinc-200 hover:text-[#FF1010] transition-colors">Tentang Kami</a>
+        </nav>
+
+        <!-- Aksi Header -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- Tombol Atur Poster / Tambah Film -->
+          <button id="btnOpenCatalogManager" type="button"
+            class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-[#0C0708] hover:bg-[#690000]/65 border border-[#FF1010]/60 text-xs font-extrabold text-red-200 hover:text-white transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-[#FF1010]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span class="hidden sm:inline">Atur Poster &amp; Film</span>
+            <span class="sm:hidden">Poster</span>
+          </button>
+
+          <button id="btnOpenCodeModal" type="button"
+            class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#0C0708] hover:bg-[#690000]/50 border border-[#690000]/80 text-xs font-bold text-zinc-200 transition-colors cursor-pointer">
+            <svg class="w-4 h-4 text-[#FF1010]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+            <span>Kode &amp; Deploy</span>
+          </button>
+
+          <button id="btnOpenHistory" type="button"
+            class="inline-flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-[#690000] hover:bg-[#FF1010] text-white text-xs sm:text-sm font-bold glow-neon transition-all active:scale-95 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+            </svg>
+            <span class="hidden sm:inline">Tiket Saya</span>
+            <span id="ticketCountBadge" class="px-1.5 py-0.5 text-[11px] font-extrabold rounded-full bg-[#050505] text-[#FF1010] border border-[#FF1010]/45">0</span>
+          </button>
+
+          <!-- Tombol Hamburger Mobile -->
+          <button id="btnMobileMenu" type="button" aria-label="Buka Menu Navigasi" aria-expanded="false"
+            class="lg:hidden p-2.5 rounded-xl bg-[#0C0708] border border-[#690000]/70 text-zinc-200 hover:text-[#FF1010] transition-colors">
+            <svg id="iconOpenMenu" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="iconCloseMenu" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Navigasi Mobile -->
+    <div id="mobileMenuDrawer" class="hidden lg:hidden bg-[#0A0607] border-t border-[#690000]/65 px-4 pt-3 pb-5 space-y-2">
+      <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-[#690000]/45 hover:text-white">Beranda</a>
+      <a href="#daftar-film" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-[#690000]/45 hover:text-white">Daftar Film</a>
+      <a href="#jadwal-section" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-[#690000]/45 hover:text-white">Jadwal Tayang</a>
+      <button id="btnMobileTickets" type="button" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-[#690000]/45 hover:text-white">
+        Tiket Saya (Riwayat LocalStorage)
+      </button>
+      <button id="btnMobileCatalogMgr" type="button" class="w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-red-300 hover:bg-[#690000]/45">
+        + Atur Poster &amp; Tambah Film Katalog
+      </button>
+      <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-[#690000]/45 hover:text-white">Tentang Kami</a>
+      <button id="btnMobileCodeDeploy" type="button" class="w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-[#FF1010] hover:bg-[#690000]/35">
+        &lt;/&gt; Kode Modular &amp; Panduan Deploy
+      </button>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- ==================== HERO SECTION ASIMETRIS DRAMATIS ==================== -->
+    <section id="beranda" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-[#690000]/55">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(105,0,0,0.46)_0%,rgba(5,5,5,0)_65%)] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Kolom Kiri Asimetris (7 Kolom) -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#690000]/50 border border-[#FF1010]/60 text-xs font-extrabold text-[#FF1010] tracking-widest uppercase glow-neon">
+              <span class="w-2 h-2 rounded-full bg-[#FF1010] animate-ping"></span>
+              TAYANG TERBATAS &bull; LANGIT PICTURES 2026
+            </div>
+
+            <div>
+              <p id="heroTaglineText" class="text-xs sm:text-sm font-bold tracking-[0.22em] text-red-300/85 uppercase mb-2">
+                &ldquo;Kematian bukan akhir, tapi awal dari sesuatu yang lebih mengerikan&rdquo;
+              </p>
+              <h1 class="font-horror-display text-4xl sm:text-5xl lg:text-[58px] font-black text-white leading-[1.08] tracking-wide">
+                KAFAN <span class="text-[#FF1010] crimson-flicker">TERAKHIR</span>
+              </h1>
+            </div>
+
+            <!-- Metadata Film Unggulan -->
+            <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-semibold">
+              <span class="px-2.5 py-1 rounded-lg bg-[#FF1010] text-white font-extrabold">D17+</span>
+              <span class="px-3 py-1 rounded-lg bg-[#0C0708] border border-[#690000]/75 text-zinc-200">Horor Indonesia &bull; Supernatural</span>
+              <span class="px-3 py-1 rounded-lg bg-[#0C0708] border border-[#690000]/75 text-zinc-300">112 Menit</span>
+              <span class="px-3 py-1 rounded-lg bg-[#690000]/45 border border-[#FF1010]/45 text-amber-300">&#9733; 9.1 / 10</span>
+            </div>
+
+            <p class="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl border-l-2 border-[#FF1010] pl-4">
+              Disutradarai oleh <strong>Rizky Pratama</strong> dan dibintangi <strong>Arya Pratama, Sinta Dewi, serta Bima Saputra</strong>. Ketika jenazah yang dikafani di rumah tua lereng gunung menolak dimakamkan, sosok berbalut kain putih berdiri di ambang pintu menagih nyawa.
+            </p>
+
+            <!-- CTA Utama -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+              <button id="btnHeroBuy" type="button"
+                class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-[#FF1010] hover:bg-[#d90b0b] text-white font-extrabold text-sm sm:text-base glow-neon transition-all hover:-translate-y-0.5 cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+                </svg>
+                <span>Beli Tiket Sekarang</span>
+              </button>
+
+              <button id="btnHeroDetail" type="button"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-[#0C0708] hover:bg-[#690000]/55 text-white font-bold text-sm sm:text-base border border-[#690000] transition-all cursor-pointer">
+                <svg class="w-5 h-5 text-[#FF1010]" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <span>Lihat Detail &amp; Trailer</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan Asimetris: Poster Besar dengan Efek Parallax (5 Kolom) -->
+          <div class="lg:col-span-5">
+            <div id="heroParallaxCard" class="relative mx-auto max-w-sm rounded-2xl overflow-hidden border-2 border-[#690000] bg-[#0C0708] glow-blood transition-transform duration-200 ease-out">
+              <div id="heroPosterContainer" class="aspect-[3/4] w-full bg-[#050505]">
+                <!-- Poster 'kain-kafan.jpg' / 'kain kafan.jpeg' + SVG Fallback dirender via JS -->
+              </div>
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050505] via-[#050505]/92 to-transparent p-5 pointer-events-none">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-[#FF1010]">Langit Pictures 2026</span>
+                  <span class="text-[11px] font-semibold text-zinc-400">Dolby Atmos</span>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-zinc-200 mt-1">Sutradara: Rizky Pratama &bull; Naskah: Dinda Kusuma</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KATALOG FILM HOROR TERBARU + MANAJER POSTER ==================== -->
+    <section id="daftar-film" class="py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header Katalog & Search Real-Time -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#FF1010]">Langit Pictures Official Lineup</span>
+            <h2 class="font-horror text-2xl sm:text-4xl font-extrabold text-white mt-1">Daftar Film Horor Terbaru</h2>
+            <p class="text-sm text-zinc-400 mt-1">
+              Klik tombol <strong class="text-red-300">&ldquo;Ganti Poster&rdquo;</strong> pada kartu mana pun untuk memasang foto langsung dari perangkat Anda, atau buka <strong class="text-red-300">&ldquo;Atur Poster &amp; Tambah Film&rdquo;</strong>.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+            <!-- Tombol Kelola Poster & Tambah Film -->
+            <button id="btnSectionCatalogManager" type="button"
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#690000]/75 hover:bg-[#FF1010] border border-[#FF1010]/70 text-xs sm:text-sm font-extrabold text-white glow-neon transition-all cursor-pointer shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Atur Poster / Tambah Film</span>
+            </button>
+
+            <!-- Input Pencarian Real-Time -->
+            <div class="w-full sm:w-72">
+              <label for="searchMovieInput" class="sr-only">Cari film horor</label>
+              <div class="relative">
+                <svg class="w-5 h-5 text-red-400/75 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8" />
+                  <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
+                </svg>
+                <input id="searchMovieInput" type="search" maxlength="60" placeholder="Cari judul, pemeran, sutradara..."
+                  class="w-full pl-11 pr-4 py-3 rounded-xl bg-[#0C0708] border border-[#690000]/80 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#FF1010] focus:border-transparent" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Kategori Genre -->
+        <div id="genreFilterBar" class="flex items-center gap-2 overflow-x-auto pb-3 mb-6" role="tablist" aria-label="Filter Genre Horor">
+          <!-- Tombol kategori dirender aman via DOM API -->
+        </div>
+
+        <!-- Bar Informasi Hasil & Reset -->
+        <div class="flex items-center justify-between mb-6 text-xs sm:text-sm text-zinc-400">
+          <p id="movieResultCount">Menampilkan 6 film horor terbaru</p>
+          <button id="btnResetMovies" type="button" class="hidden text-[#FF1010] hover:underline font-semibold cursor-pointer">
+            Reset Pencarian &amp; Filter
+          </button>
+        </div>
+
+        <!-- Grid Kartu Film -->
+        <div id="movieGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <!-- Kartu film dirender dengan poster lokal / unggahan pengguna + fallback SVG -->
+        </div>
+
+        <!-- State Kosong Pencarian -->
+        <div id="movieEmptyState" class="hidden text-center py-16 px-4 rounded-2xl bg-[#0C0708] border border-[#690000]/65">
+          <p class="font-horror text-xl font-bold text-white">Tidak Ada Film yang Cocok</p>
+          <p class="text-sm text-zinc-400 mt-1 max-w-md mx-auto">Coba gunakan kata kunci judul lain atau pilih kategori "Semua".</p>
+          <button id="btnEmptyReset" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-[#FF1010] hover:bg-[#d90b0b] text-white text-sm font-bold cursor-pointer">
+            Tampilkan Semua Film
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL JADWAL & DENAH KURSI BIOSKOP INTERAKTIF ==================== -->
+    <section id="jadwal-section" class="py-14 sm:py-20 bg-[#090506] border-y border-[#690000]/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#FF1010]">Reservasi Kursi Studio</span>
+          <h2 class="font-horror text-2xl sm:text-4xl font-extrabold text-white mt-1">Jadwal Tayang &amp; Pemilihan Kursi</h2>
+          <p class="text-sm text-zinc-400 mt-1">
+            Jadwal tayang terverifikasi. Kursi yang Anda pesan tersimpan secara nyata pada <code class="text-red-300">LocalStorage</code> browser Anda.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Kolom Kiri: Pilih Film, Kota, Bioskop, Tanggal, Jam -->
+          <div class="lg:col-span-5 bg-[#0C0708] rounded-2xl p-5 sm:p-6 border border-[#690000]/80 space-y-5 glow-blood">
+            <h3 class="text-base font-extrabold text-white flex items-center gap-2.5 border-b border-[#690000]/50 pb-3">
+              <span class="w-6 h-6 rounded-lg bg-[#FF1010] text-white text-xs flex items-center justify-center font-black">1</span>
+              <span>Pilih Film &amp; Jadwal Tayang</span>
+            </h3>
+
+            <!-- Select Film -->
+            <div>
+              <label for="selectMovie" class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">Film Horor</label>
+              <select id="selectMovie"
+                class="w-full px-3.5 py-3 rounded-xl bg-[#050505] border border-[#690000]/80 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF1010]">
+              </select>
+            </div>
+
+            <!-- Select Kota & Bioskop -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="selectCity" class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">Kota</label>
+                <select id="selectCity"
+                  class="w-full px-3.5 py-3 rounded-xl bg-[#050505] border border-[#690000]/80 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF1010]">
+                </select>
+              </div>
+              <div>
+                <label for="selectCinema" class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5">Bioskop</label>
+                <select id="selectCinema"
+                  class="w-full px-3.5 py-3 rounded-xl bg-[#050505] border border-[#690000]/80 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF1010]">
+                </select>
+              </div>
+            </div>
+
+            <!-- Pilih Tanggal -->
+            <div>
+              <span class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-2">Tanggal Tayang</span>
+              <div id="dateSelector" class="grid grid-cols-3 gap-2"></div>
+            </div>
+
+            <!-- Pilih Jam Tayang -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-zinc-300 uppercase tracking-wider">Jam Tayang &amp; Studio</span>
+                <span class="text-[11px] font-semibold text-emerald-400">Jadwal Terverifikasi</span>
+              </div>
+              <div id="timeSlotSelector" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+            </div>
+
+            <!-- Kalkulasi Harga Otomatis -->
+            <div class="rounded-xl bg-[#050505] p-4 border border-[#690000]/65 space-y-2 text-sm">
+              <div class="flex justify-between text-zinc-400">
+                <span>Harga Tiket / Kursi</span>
+                <span id="unitPriceDisplay" class="font-semibold text-zinc-200">Rp 50.000</span>
+              </div>
+              <div class="flex justify-between text-zinc-400">
+                <span>Kursi Dipilih (<span id="selectedSeatCount">0</span>)</span>
+                <span id="selectedSeatsText" class="font-bold text-[#FF1010] text-right max-w-[180px] truncate">Belum ada</span>
+              </div>
+              <div class="flex justify-between text-zinc-400">
+                <span>Biaya Layanan Platform</span>
+                <span id="serviceFeeDisplay" class="font-semibold text-zinc-200">Rp 0</span>
+              </div>
+              <div class="pt-2 border-t border-zinc-800 flex justify-between items-center">
+                <span class="font-bold text-white">Total Pembayaran</span>
+                <span id="totalPriceDisplay" class="text-xl font-extrabold text-[#FF1010]">Rp 0</span>
+              </div>
+            </div>
+
+            <button id="btnProceedCheckout" type="button"
+              class="w-full py-3.5 px-5 rounded-xl bg-[#FF1010] hover:bg-[#d90b0b] text-white font-extrabold text-sm sm:text-base glow-neon transition-all active:scale-[0.99] cursor-pointer">
+              Lanjut ke Checkout &amp; Pembayaran
+            </button>
+          </div>
+
+          <!-- Kolom Kanan: Denah Kursi Bioskop Interaktif -->
+          <div class="lg:col-span-7 bg-[#0C0708] rounded-2xl p-5 sm:p-7 border border-[#690000]/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#690000]/50 pb-3 mb-6">
+              <h3 class="text-base font-extrabold text-white flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-[#FF1010] text-white text-xs flex items-center justify-center font-black">2</span>
+                <span>Pilih Kursi Studio</span>
+              </h3>
+              <span id="studioBadgeInfo" class="text-xs font-bold px-3 py-1 rounded-full bg-[#690000]/50 text-zinc-200 border border-[#FF1010]/45">
+                Studio 1 &bull; Dolby Atmos
+              </span>
+            </div>
+
+            <!-- Visual Layar Bioskop -->
+            <div class="max-w-md mx-auto mb-8 text-center">
+              <div class="h-3.5 w-full rounded-t-full cinema-screen-arc mb-2"></div>
+              <p class="text-[11px] font-bold tracking-[0.35em] text-zinc-400 uppercase">Layar Bioskop</p>
+            </div>
+
+            <!-- Grid Kursi (Baris A-F, Kolom 1-8 dengan lorong tengah) -->
+            <div class="overflow-x-auto pb-2">
+              <div id="seatMapContainer" class="min-w-[340px] max-w-lg mx-auto space-y-2.5" role="group" aria-label="Denah Kursi Bioskop"></div>
+            </div>
+
+            <!-- Legenda Warna Kursi -->
+            <div class="mt-8 pt-4 border-t border-zinc-800/80 flex flex-wrap items-center justify-center gap-5 text-xs font-semibold">
+              <div class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-md bg-[#10B981] inline-block"></span>
+                <span class="text-zinc-300">Tersedia (<span id="availSeatCounter">0</span>)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-md bg-[#FF1010] ring-2 ring-[#FF1010]/55 inline-block"></span>
+                <span class="text-zinc-300">Dipilih</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-md bg-[#3F3F46] opacity-75 inline-block"></span>
+                <span class="text-zinc-400">Sudah Dipesan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TENTANG KAMI & STRUKTUR PRODUKSI ==================== -->
+    <section id="tentang" class="py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#FF1010]">Pengalaman Sinema Teror</span>
+          <h2 class="font-horror text-2xl sm:text-4xl font-extrabold text-white mt-1">Tentang HORRORFLIX TICKETS</h2>
+          <p class="text-sm text-zinc-400 mt-2">
+            Platform pemesanan tiket bioskop online khusus film horor Langit Pictures 2026 dengan desain Ultra Dark Horror Cinematic, Manajer Poster interaktif, keamanan Anti-XSS ketat, dan penerbitan E-Ticket QR Code instan.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-2xl bg-[#0C0708] p-6 border border-[#690000]/65">
+            <div class="w-11 h-11 rounded-xl bg-[#690000]/50 text-[#FF1010] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Poster Kustom &amp; Lokal</h3>
+            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+              Setiap kartu film mendukung penggantian poster langsung dari galeri perangkat Anda maupun pemetaan otomatis folder <code class="text-red-300">./assets/posters/</code> saat dijalankan di VS Code.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-[#0C0708] p-6 border border-[#690000]/65">
+            <div class="w-11 h-11 rounded-xl bg-[#690000]/50 text-[#FF1010] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">E-Ticket Digital &amp; QR Code</h3>
+            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+              Setiap transaksi simulasi langsung menghasilkan kode booking unik dan QR Code dinamis yang tersimpan aman di menu Tiket Saya.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-[#0C0708] p-6 border border-[#690000]/65">
+            <div class="w-11 h-11 rounded-xl bg-[#690000]/50 text-[#FF1010] flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Keamanan Anti-XSS &amp; CSP</h3>
+            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+              Seluruh input pengguna disanitasi ketat menggunakan DOM API (<code class="text-red-300">textContent</code>) tanpa celah injeksi skrip maupun kredensial hardcoded.
+            </p>
+          </div>
+        </div>
+
+        <!-- Banner Akses Kode Terpisah & Panduan Deploy -->
+        <div class="rounded-2xl bg-gradient-to-r from-[#0C0708] via-[#690000]/30 to-[#0C0708] border border-[#690000]/80 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-[#FF1010]">Developer &amp; Production Package</span>
+            <h3 class="font-horror text-xl font-extrabold text-white">Kode Terpisah (index.html, style.css, app.js, vercel.json) &amp; Panduan VS Code / Deploy</h3>
+            <p class="text-xs sm:text-sm text-zinc-400">
+              Salin struktur 4 berkas modular siap produksi beserta cara menaruh folder poster di VS Code, GitHub, dan Vercel HTTPS.
+            </p>
+          </div>
+          <button id="btnBannerOpenCode" type="button"
+            class="shrink-0 px-6 py-3.5 rounded-xl bg-[#FF1010] hover:bg-[#d90b0b] text-white font-extrabold text-xs sm:text-sm glow-neon transition-all cursor-pointer">
+            Buka Kode &amp; Panduan Deploy
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="relative z-10 bg-[#030304] border-t border-[#690000]/65 py-10 text-sm text-zinc-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="font-horror font-black text-white tracking-wider">HORROR<span class="text-[#FF1010]">FLIX</span> TICKETS</span>
+        <p class="text-xs text-zinc-500 mt-1">Langit Pictures 2026 &bull; Bantuan Admin WhatsApp: 0822-6944-3956</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-xs font-semibold">
+        <a href="#beranda" class="hover:text-[#FF1010]">Beranda</a>
+        <a href="#daftar-film" class="hover:text-[#FF1010]">Daftar Film</a>
+        <a href="#jadwal-section" class="hover:text-[#FF1010]">Jadwal</a>
+        <button id="btnFooterTickets" type="button" class="hover:text-[#FF1010] cursor-pointer">Tiket Saya</button>
+        <button id="btnFooterCode" type="button" class="hover:text-[#FF1010] cursor-pointer">Kode &amp; Deploy</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING ICON WHATSAPP ADMIN (082269443956) ==================== -->
+  <a href="https://wa.me/6282269443956?text=Halo%20Admin%20HORRORFLIX%20TICKETS%2C%20saya%20membutuhkan%20bantuan%20pemesanan%20tiket%20film%20horor."
+    target="_blank" rel="noopener noreferrer"
+    aria-label="Hubungi Admin HORRORFLIX via WhatsApp 082269443956"
+    class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-[#10B981] hover:bg-emerald-400 text-[#050505] font-extrabold text-xs sm:text-sm shadow-[0_0_26px_rgba(16,185,129,0.5)] transition-all hover:scale-105 active:scale-95">
+    <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.923 9.923 0 004.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.921-7.051A9.903 9.903 0 0012.031 2zm5.821 14.274c-.246.693-1.428 1.325-1.979 1.409-.506.077-1.147.11-1.852-.114-.428-.136-.977-.318-1.682-.622-2.961-1.277-4.895-4.257-5.043-4.454-.148-.197-1.205-1.603-1.205-3.058 0-1.455.762-2.17 1.033-2.466.271-.296.591-.37.788-.37.197 0 .394.002.566.01.182.009.426-.069.666.508.246.592.837 2.046.911 2.194.074.148.123.321.025.518-.099.197-.148.321-.296.493-.148.173-.311.386-.444.518-.148.148-.302.309-.13.605.173.296.767 1.265 1.647 2.049 1.132 1.009 2.086 1.322 2.382 1.47.296.148.469.123.641-.074.173-.197.739-.862.936-1.158.197-.296.394-.247.665-.148.271.099 1.725.814 2.021.962.296.148.493.222.567.345.074.124.074.715-.172 1.408z" />
+    </svg>
+    <span class="hidden sm:inline">Admin WA: 0822-6944-3956</span>
+  </a>
+
+  <!-- ==================== MODAL 0: MANAJER POSTER & TAMBAH FILM KATALOG ==================== -->
+  <div id="catalogManagerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="catalogMgrTitle">
+    <div class="bg-[#0C0708] w-full max-w-4xl rounded-2xl border border-[#690000] shadow-2xl overflow-hidden max-h-[92vh] flex flex-col glow-blood">
+      <!-- Header -->
+      <div class="px-6 py-4 bg-gradient-to-r from-[#690000] to-[#990000] text-white flex items-center justify-between">
+        <div>
+          <h3 id="catalogMgrTitle" class="font-horror text-lg sm:text-xl font-extrabold">Manajer Poster &amp; Katalog Film</h3>
+          <p class="text-xs text-red-100">Ganti poster setiap film dari perangkat Anda, tambah film baru, atau cek path VS Code</p>
+        </div>
+        <button id="btnCloseCatalogMgr" type="button" aria-label="Tutup Manajer Poster"
+          class="p-2 rounded-xl bg-black/30 hover:bg-black/50 text-white cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tab Navigasi -->
+      <div class="px-6 pt-3 bg-[#080506] border-b border-zinc-800 flex items-center gap-2 overflow-x-auto">
+        <button type="button" data-mgrtab="manage-posters"
+          class="mgr-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-[#690000] text-white border-t border-x border-[#FF1010] cursor-pointer">
+          Ganti Poster Katalog (<span id="mgrMovieCountBadge">6</span>)
+        </button>
+        <button type="button" data-mgrtab="add-movie"
+          class="mgr-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-bold bg-[#050505] text-zinc-300 hover:text-white border-t border-x border-zinc-800 cursor-pointer">
+          + Tambah Film Baru ke Katalog
+        </button>
+      </div>
+
+      <!-- Konten Body -->
+      <div class="p-6 overflow-y-auto flex-1 space-y-5">
+        <!-- TAB 1: DAFTAR FILM & GANTI POSTER -->
+        <div id="mgrPanelPosters" class="space-y-4">
+          <div class="rounded-xl bg-[#050505] p-4 border border-[#690000]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-zinc-300">
+            <p class="leading-relaxed">
+              <strong>Tips VS Code:</strong> Simpan foto di folder <code class="text-[#FF1010]">./assets/posters/</code> (atau folder utama sejajar <code class="text-[#FF1010]">index.html</code>), atau langsung klik <strong>Pilih Foto dari Perangkat</strong> di bawah untuk mengunggah dan menyimpannya otomatis.
+            </p>
+            <button id="btnResetAllCustomPosters" type="button"
+              class="shrink-0 px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-red-950 border border-zinc-700 text-xs font-bold text-zinc-300 hover:text-white cursor-pointer">
+              Reset Semua Poster Bawaan
+            </button>
+          </div>
+
+          <div id="mgrPosterList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Daftar film untuk ganti poster dirender aman via DOM API -->
+          </div>
+        </div>
+
+        <!-- TAB 2: FORM TAMBAH FILM BARU + UPLOAD POSTER -->
+        <div id="mgrPanelAddMovie" class="hidden space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+            <!-- Preview Poster Baru -->
+            <div class="md:col-span-4 space-y-2.5">
+              <span class="block text-xs font-bold uppercase tracking-wider text-zinc-300">Pratinjau Poster Baru</span>
+              <div id="newMoviePosterPreview" class="aspect-[3/4] w-full rounded-2xl bg-[#050505] border-2 border-dashed border-[#690000] flex flex-col items-center justify-center p-4 text-center overflow-hidden">
+                <svg class="w-10 h-10 text-[#FF1010]/75 mb-2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span class="text-xs text-zinc-400">Belum ada foto dipilih</span>
+              </div>
+              <button id="btnSelectNewMoviePoster" type="button"
+                class="w-full py-2.5 px-4 rounded-xl bg-[#690000] hover:bg-[#FF1010] text-white text-xs font-extrabold transition-colors cursor-pointer">
+                Pilih Foto Poster (.jpg / .png)
+              </button>
+              <input id="newMoviePosterFileInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+            </div>
+
+            <!-- Form Metadata Film -->
+            <div class="md:col-span-8 space-y-3.5">
+              <div>
+                <label for="newMovieTitle" class="block text-xs font-bold text-zinc-300 mb-1">Judul Film Horor <span class="text-[#FF1010]">*</span></label>
+                <input id="newMovieTitle" type="text" maxlength="60" placeholder="Contoh: TEROR RUMAH TUA"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#050505] border border-zinc-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF1010]" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label for="newMovieGenre" class="block text-xs font-bold text-zinc-300 mb-1">Kategori Genre</label>
+                  <select id="newMovieGenre"
+                    class="w-full px-3 py-2.5 rounded-xl bg-[#050505] border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF1010]">
+                    <option value="Horor Indonesia">Horor Indonesia</option>
+                    <option value="Horor Barat">Horor Barat</option>
+                    <option value="Horor Asia">Horor Asia</option>
+                    <option value="Supernatural">Supernatural</option>
+                    <option value="Psychological Horror">Psychological Horror</option>
+                    <option value="Thriller">Thriller</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="newMovieAge" class="block text-xs font-bold text-zinc-300 mb-1">Rating Usia</label>
+                  <select id="newMovieAge"
+                    class="w-full px-3 py-2.5 rounded-xl bg-[#050505] border border-zinc-700 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF1010]">
+                    <option value="D17+">D17+</option>
+                    <option value="D21+">D21+</option>
+                    <option value="R13+">R13+</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="newMovieDuration" class="block text-xs font-bold text-zinc-300 mb-1">Durasi (Menit)</label>
+                  <input id="newMovieDuration" type="number" min="60" max="240" value="110"
+                    class="w-full px-3 py-2.5 rounded-xl bg-[#050505] border border-zinc-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF1010]" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="newMovieDirector" class="block text-xs font-bold text-zinc-300 mb-1">Sutradara</label>
+                  <input id="newMovieDirector" type="text" maxlength="50" value="Rizky Pratama"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#050505] border border-zinc-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF1010]" />
+                </div>
+                <div>
+                  <label for="newMovieCast" class="block text-xs font-bold text-zinc-300 mb-1">Pemeran Utama</label>
+                  <input id="newMovieCast" type="text" maxlength="80" placeholder="Contoh: Nayla Putri, Arya Wibowo"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#050505] border border-zinc-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF1010]" />
+                </div>
+              </div>
+
+              <div>
+                <label for="newMovieSynopsis" class="block text-xs font-bold text-zinc-300 mb-1">Sinopsis Film <span class="text-[#FF1010]">*</span></label>
+                <textarea id="newMovieSynopsis" rows="3" maxlength="320" placeholder="Tuliskan sinopsis singkat cerita horor film ini..."
+                  class="w-full px-3.5 py-2 rounded-xl bg-[#050505] border border-zinc-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF1010] resize-none"></textarea>
+              </div>
+
+              <button id="btnSaveNewMovie" type="button"
+                class="w-full py-3.5 px-5 rounded-xl bg-[#FF1010] hover:bg-[#d90b0b] text-white font-extrabold text-sm glow-neon transition-all cursor-pointer">
+                + Simpan Film &amp; Poster ke Katalog
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 1: DETAIL FILM SINEMATIK & TRAILER INTERAKTIF ==================== -->
+  <div id="movieDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/88 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="bg-[#0C0708] w-full max-w-3xl rounded-2xl border border-[#690000] shadow-2xl overflow-hidden max-h-[92vh] flex flex-col glow-blood">
+      <div class="px-6 py-4 bg-[#050505] border-b border-[#690000]/65 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span id="detailAgeBadge" class="px-2.5 py-0.5 rounded bg-[#FF1010] text-white text-xs font-extrabold">D17+</span>
+          <span id="detailGenreText" class="text-xs font-bold text-red-300/85 uppercase tracking-wider">Genre</span>
+        </div>
+        <button id="btnCloseDetailModal" type="button" aria-label="Tutup Detail Film"
+          class="p-2 rounded-xl bg-[#0C0708] hover:bg-[#690000]/65 text-zinc-300 hover:text-white cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div id="detailPosterSlot" class="md:col-span-5 rounded-2xl overflow-hidden border-2 border-[#690000] aspect-[3/4] bg-[#050505] glow-neon">
+          </div>
+
+          <div class="md:col-span-7 space-y-4">
+            <div>
+              <p id="detailTagline" class="text-xs italic text-red-300/90 mb-1"></p>
+              <h3 id="detailTitle" class="font-horror-display text-2xl sm:text-3xl font-black text-white leading-tight">Judul Film</h3>
+            </div>
+
+            <div class="flex flex-wrap gap-2 text-xs font-semibold">
+              <span id="detailDuration" class="px-3 py-1 rounded-lg bg-[#050505] border border-[#690000]/65 text-zinc-300">112 Menit</span>
+              <span id="detailRatingScore" class="px-3 py-1 rounded-lg bg-[#690000]/45 border border-[#FF1010]/45 text-amber-300">&#9733; 9.1</span>
+              <span id="detailPriceInfo" class="px-3 py-1 rounded-lg bg-[#050505] border border-[#690000]/65 text-[#FF1010] font-bold">Rp 50.000</span>
+            </div>
+
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1">Sinopsis Lengkap</h4>
+              <p id="detailSynopsis" class="text-sm text-zinc-200 leading-relaxed"></p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-zinc-800 text-xs">
+              <div>
+                <span class="text-zinc-500 block">Sutradara &amp; Penulis</span>
+                <span id="detailCrew" class="font-bold text-zinc-200"></span>
+              </div>
+              <div>
+                <span class="text-zinc-500 block">Pemeran Utama</span>
+                <span id="detailCast" class="font-bold text-zinc-200"></span>
+              </div>
+            </div>
+
+            <!-- Pemutar Simulasi Teaser Trailer Sinematik -->
+            <div class="rounded-xl bg-[#050505] border border-[#690000]/75 p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#FF1010] uppercase tracking-wider flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-[#FF1010] animate-ping"></span>
+                  Official Teaser Preview
+                </span>
+                <button id="btnToggleTrailerPlay" type="button"
+                  class="px-3 py-1 rounded-lg bg-[#690000] hover:bg-[#FF1010] text-white text-xs font-bold transition-colors cursor-pointer">
+                  Putar Adegan Teaser
+                </button>
+              </div>
+              <div class="rounded-lg bg-gradient-to-r from-[#0C0708] via-[#690000]/35 to-[#0C0708] p-4 border border-zinc-800 text-center min-h-[84px] flex flex-col items-center justify-center">
+                <p id="trailerCaption" class="font-horror text-sm sm:text-base text-zinc-200 italic">
+                  "Klik tombol Putar Adegan Teaser untuk menyaksikan cuplikan atmosfer film..."
+                </p>
+                <div id="trailerProgressWrap" class="hidden w-full max-w-xs h-1.5 bg-zinc-800 rounded-full overflow-hidden mt-3">
+                  <div id="trailerProgressBar" class="h-full bg-[#FF1010] w-0 transition-all duration-300"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-[#050505] border-t border-[#690000]/65 flex items-center justify-end gap-3">
+        <button id="btnDetailBookNow" type="button"
+          class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#FF1010] hover:bg-[#d90b0b] text-white font-extrabold text-sm glow-neon transition-all cursor-pointer">
+          Pesan Tiket &amp; Pilih Kursi Film Ini
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: CHECKOUT & SIMULASI PEMBAYARAN ==================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/88 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="bg-[#0C0708] w-full max-w-xl rounded-2xl border border-[#690000] shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 bg-gradient-to-r from-[#690000] to-[#990000] text-white flex items-center justify-between">
+        <div>
+          <h3 id="checkoutModalTitle" class="font-horror text-lg font-extrabold">Checkout &amp; Simulasi Pembayaran</h3>
+          <p class="text-xs text-red-100">Lengkapi data pemesan untuk menerbitkan E-Ticket digital</p>
+        </div>
+        <button id="btnCloseCheckout" type="button" aria-label="Tutup Checkout"
+          class="p-2 rounded-xl bg-black/30 hover:bg-black/50 text-white cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5">
+        <div class="rounded-xl bg-amber-500/10 border border-amber-500/45 p-3.5 text-xs text-amber-200 leading-relaxed">
+          <strong>Pemberitahuan Simulasi Demo:</strong> Pembayaran pada halaman ini adalah simulasi demo tanpa terhubung ke payment gateway perbankan sungguhan. Jangan memasukkan PIN atau kata sandi asli.
+        </div>
+
+        <div class="rounded-xl bg-[#050505] p-4 border border-[#690000]/65 space-y-2 text-xs sm:text-sm">
+          <div class="flex justify-between">
+            <span class="text-zinc-400">Film</span>
+            <span id="coMovieTitle" class="font-bold text-white text-right"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-zinc-400">Lokasi &amp; Jadwal</span>
+            <span id="coScheduleInfo" class="font-semibold text-zinc-200 text-right"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-zinc-400">Nomor Kursi</span>
+            <span id="coSeatsInfo" class="font-extrabold text-[#FF1010]"></span>
+          </div>
+          <div class="flex justify-between pt-2 border-t border-zinc-800">
+            <span class="font-bold text-zinc-200">Total Tagihan Simulasi</span>
+            <span id="coTotalInfo" class="text-lg font-extrabold text-[#FF1010]"></span>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-300">Data Pemesan Tiket</h4>
+          <div>
+            <label for="inputCustomerName" class="block text-xs font-semibold text-zinc-400 mb-1">Nama Lengkap <span class="text-[#FF1010]">*</span></label>
+            <input id="inputCustomerName" type="text" maxlength="60" placeholder="Masukkan nama lengkap Anda"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#050505] border border-zinc-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF1010]" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="inputCustomerEmail" class="block text-xs font-semibold text-zinc-400 mb-1">Email Aktif <span class="text-[#FF1010]">*</span></label>
+              <input id="inputCustomerEmail" type="email" maxlength="80" placeholder="nama@email.com"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#050505] border border-zinc-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF1010]" />
+            </div>
+            <div>
+              <label for="inputCustomerPhone" class="block text-xs font-semibold text-zinc-400 mb-1">No. WhatsApp <span class="text-[#FF1010]">*</span></label>
+              <input id="inputCustomerPhone" type="tel" maxlength="16" placeholder="081234567890"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#050505] border border-zinc-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF1010]" />
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <span class="block text-xs font-bold uppercase tracking-wider text-zinc-300">Metode Simulasi Pembayaran</span>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" data-method="TRANSFER_BANK"
+              class="pay-method-btn px-3 py-2.5 rounded-xl border text-xs font-bold bg-[#690000]/60 border-[#FF1010] text-white cursor-pointer">
+              Transfer Bank
+            </button>
+            <button type="button" data-method="QRIS"
+              class="pay-method-btn px-3 py-2.5 rounded-xl border text-xs font-bold bg-[#050505] border-zinc-700 text-zinc-300 cursor-pointer">
+              QRIS Instan
+            </button>
+            <button type="button" data-method="EWALLET"
+              class="pay-method-btn px-3 py-2.5 rounded-xl border text-xs font-bold bg-[#050505] border-zinc-700 text-zinc-300 cursor-pointer">
+              E-Wallet
+            </button>
+          </div>
+
+          <div id="paymentInstructionBox" class="rounded-xl bg-[#050505] p-4 border border-zinc-800 text-xs text-zinc-300"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-[#050505] border-t border-zinc-800">
+        <button id="btnConfirmPayment" type="button"
+          class="w-full py-3.5 px-5 rounded-xl bg-[#FF1010] hover:bg-[#d90b0b] text-white font-extrabold text-sm sm:text-base glow-neon transition-all cursor-pointer">
+          Konfirmasi Simulasi Bayar &amp; Terbitkan E-Ticket
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: E-TICKET DIGITAL & RIWAYAT PEMESANAN ==================== -->
+  <div id="ticketHistoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/88 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="ticketModalHeading">
+    <div class="bg-[#0C0708] w-full max-w-2xl rounded-2xl border border-[#690000] shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 bg-[#050505] border-b border-[#690000]/65 flex items-center justify-between">
+        <div>
+          <h3 id="ticketModalHeading" class="font-horror text-lg sm:text-xl font-extrabold text-white">E-Ticket Digital &amp; Riwayat</h3>
+          <p class="text-xs text-zinc-400">Tunjukkan QR Code di bawah ini pada petugas pintu studio bioskop</p>
+        </div>
+        <button id="btnCloseHistory" type="button" aria-label="Tutup Tiket Saya"
+          class="p-2 rounded-xl bg-[#0C0708] hover:bg-[#690000]/65 text-zinc-300 hover:text-white cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="ticketListContainer" class="p-6 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: KODE TERPISAH (4 BERKAS) & PANDUAN GITHUB / VERCEL ==================== -->
+  <div id="codeDeployModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="codeModalHeading">
+    <div class="bg-[#0C0708] w-full max-w-4xl rounded-2xl border border-[#690000] shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 bg-[#050505] border-b border-[#690000]/65 flex items-center justify-between">
+        <div>
+          <h3 id="codeModalHeading" class="font-horror text-lg sm:text-xl font-extrabold text-white">Kode Sumber Modular &amp; Panduan Deploy</h3>
+          <p class="text-xs text-zinc-400">Salin berkas terpisah (index.html, style.css, app.js, vercel.json) &amp; panduan publikasi</p>
+        </div>
+        <button id="btnCloseCodeModal" type="button" aria-label="Tutup Modal Kode"
+          class="p-2 rounded-xl bg-[#0C0708] hover:bg-[#690000]/65 text-zinc-300 hover:text-white cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-6 pt-3 bg-[#080506] border-b border-zinc-800 flex items-center gap-2 overflow-x-auto">
+        <button type="button" data-codetab="vercel.json"
+          class="code-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs font-extrabold bg-[#690000] text-white border-t border-x border-[#FF1010] cursor-pointer">
+          vercel.json (8 Security Headers)
+        </button>
+        <button type="button" data-codetab="index.html"
+          class="code-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs font-bold bg-[#050505] text-zinc-400 hover:text-white border-t border-x border-zinc-800 cursor-pointer">
+          index.html
+        </button>
+        <button type="button" data-codetab="style.css"
+          class="code-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs font-bold bg-[#050505] text-zinc-400 hover:text-white border-t border-x border-zinc-800 cursor-pointer">
+          style.css
+        </button>
+        <button type="button" data-codetab="app.js"
+          class="code-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs font-bold bg-[#050505] text-zinc-400 hover:text-white border-t border-x border-zinc-800 cursor-pointer">
+          app.js
+        </button>
+        <button type="button" data-codetab="panduan"
+          class="code-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs font-bold bg-[#050505] text-emerald-400 hover:text-emerald-300 border-t border-x border-zinc-800 cursor-pointer">
+          Panduan VS Code, GitHub &amp; Vercel
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1 space-y-4">
+        <div id="codeViewerWrap" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span id="activeFileNameLabel" class="text-xs font-mono font-bold text-[#FF1010]">vercel.json</span>
+            <button id="btnCopyActiveCode" type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF1010] hover:bg-[#d90b0b] text-white text-xs font-extrabold glow-neon cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Salin Kode 1-Klik</span>
+            </button>
+          </div>
+          <pre id="modularCodeDisplay" class="rounded-xl bg-[#050505] p-4 border border-zinc-800 text-xs text-zinc-200 font-mono overflow-x-auto leading-relaxed whitespace-pre"></pre>
+        </div>
+
+        <div id="deployGuideWrap" class="hidden space-y-4 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+          <div class="rounded-xl bg-[#050505] p-4 border border-[#690000]/70 space-y-2">
+            <h4 class="font-horror font-extrabold text-base text-[#FF1010]">A. Struktur Folder VS Code &amp; Penempatan Foto Poster</h4>
+            <ul class="list-disc pl-5 space-y-1 text-zinc-300">
+              <li><code>index.html</code> — Struktur HTML5 utama dan meta <code>Content-Security-Policy</code>.</li>
+              <li><code>style.css</code> — Gaya kustom Ultra Dark Horror Cinematic (#050505, #690000, #FF1010) &amp; animasi kabut.</li>
+              <li><code>app.js</code> — Logika katalog, pengganti/penambah poster interaktif, denah kursi, E-Ticket QR, &amp; Anti-XSS.</li>
+              <li><code>vercel.json</code> — Konfigurasi 6 Security Headers utama + 2 Cross-Origin Isolation Headers.</li>
+              <li><code>assets/posters/</code> — Simpan foto <code>kain-kafan.jpg</code>, <code>the-hollow.jpg</code>, <code>cermin-arwah.jpg</code>, <code>bisikan-ruang.jpg</code>, <code>labirin-kewarasan.jpg</code>, dan <code>jejak-tanpa-suara.jpg</code> (atau letakkan file <code>.jpeg</code> asli sejajar dengan <code>index.html</code>).</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl bg-[#050505] p-4 border border-[#690000]/70 space-y-2">
+            <h4 class="font-horror font-extrabold text-base text-[#FF1010]">B. Tahapan Simpan ke GitHub</h4>
+            <ol class="list-decimal pl-5 space-y-1 text-zinc-300">
+              <li>Buat repositori baru di GitHub bernama <code>horrorflix-tickets</code> dengan visibilitas <strong>Public</strong>.</li>
+              <li>Unggah/commit berkas <code>index.html</code>, <code>style.css</code>, <code>app.js</code>, <code>vercel.json</code>, dan folder <code>assets/posters/</code> ke branch <code>main</code>.</li>
+              <li>Pastikan tidak ada berkas rahasia (<code>.env</code>) yang ikut terunggah.</li>
+            </ol>
+          </div>
+
+          <div class="rounded-xl bg-[#050505] p-4 border border-[#690000]/70 space-y-2">
+            <h4 class="font-horror font-extrabold text-base text-[#FF1010]">C. Tahapan Deploy di Vercel</h4>
+            <ol class="list-decimal pl-5 space-y-1 text-zinc-300">
+              <li>Login ke <strong>vercel.com</strong> menggunakan akun GitHub Anda.</li>
+              <li>Klik <strong>Add New &rarr; Project</strong>, pilih <strong>Import</strong> pada repositori <code>horrorflix-tickets</code>.</li>
+              <li>Pastikan <strong>Framework Preset</strong> bernilai <strong>Other</strong>, lalu klik <strong>Deploy</strong> hingga URL HTTPS aktif.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input File Tersembunyi untuk Ganti Poster Kartu Secara Cepat -->
+  <input id="quickPosterInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+
+  <!-- ==================== NOTIFIKASI TOAST IN-APP ==================== -->
+  <div id="toastStack" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2.5 max-w-xs sm:max-w-sm pointer-events-none" aria-live="polite"></div>
+
+  <!-- ==================== JAVASCRIPT MODULAR & ANTI-XSS ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_TICKETS_KEY = 'horrorflix_tickets_2026_v2';
+      const STORAGE_BOOKED_SEATS_KEY = 'horrorflix_seats_2026_v2';
+      const STORAGE_CUSTOM_POSTERS_KEY = 'horrorflix_custom_posters_v2';
+      const STORAGE_CUSTOM_MOVIES_KEY = 'horrorflix_custom_movies_v2';
+      const SERVICE_FEE_PER_TICKET = 3000;
+
+      const GENRES = [
+        'Semua',
+        'Horor Indonesia',
+        'Horor Barat',
+        'Horor Asia',
+        'Supernatural',
+        'Psychological Horror',
+        'Thriller'
+      ];
+
+      // 6 Film Langit Pictures 2026 dengan Path VS Code (./assets/posters/...) + Fallback Root (.jpeg) + SVG
+      const DEFAULT_MOVIES = [
+        {
+          id: 'kafan-terakhir',
+          title: 'KAFAN TERAKHIR',
+          posterPaths: ['./assets/posters/kain-kafan.jpg', 'c:\Users\Hp\Downloads\foto\kain kafan.jpeg'],
+          tagline: 'Kematian bukan akhir, tapi awal dari sesuatu yang lebih mengerikan',
+          genre: 'Horor Indonesia',
+          secondaryTag: 'Supernatural',
+          ageRating: 'D17+',
+          duration: 112,
+          score: '9.1',
+          price: 55000,
+          director: 'Rizky Pratama',
+          writer: 'Dinda Kusuma',
+          cast: 'Arya Pratama, Sinta Dewi, Bima Saputra',
+          fallbackTheme: 'kafan',
+          synopsis: 'Sebuah rumah tua di desa terpencil menyelimuti jenazah dengan kain kafan keramat. Namun saat pintu kamar jenazah terbuka, sosok berbalut kafan berdiri menatap dari balik kegelapan untuk menuntut janji darah masa lalu.',
+          teaserLines: [
+            '"Kematian bukan akhir, tapi awal dari sesuatu yang lebih mengerikan..."',
+            '"Jangan pernah menoleh ke ambang pintu kamar jenazah."',
+            'KAFAN TERAKHIR — LANGIT PICTURES 2026'
+          ]
+        },
+        {
+          id: 'the-hollow',
+          title: 'THE HOLLOW',
+          posterPaths: ['./assets/posters/the-hollow.jpg', 'the hollow.jpeg'],
+          tagline: 'Ketika bayangan tak pernah pergi',
+          genre: 'Supernatural',
+          secondaryTag: 'Horor Barat',
+          ageRating: 'D17+',
+          duration: 108,
+          score: '8.7',
+          price: 50000,
+          director: 'Rizky Pratama',
+          writer: 'Dinda Kusuma',
+          cast: 'Nayla Putri, Arya Wibowo',
+          fallbackTheme: 'hollow',
+          synopsis: 'Di sebuah kediaman bergaya Victoria yang dindingnya mengelupas dimakan usia, Nayla menyadari pantulan dirinya di cermin antik tetap berdiri diam bahkan setelah ia melangkah menjauh.',
+          teaserLines: [
+            '"Ketika bayangan tak pernah pergi dari balik kaca retak..."',
+            '"Ia meniru gerakmu, sampai ia mengambil alih tubuhmu."',
+            'THE HOLLOW — LANGIT PICTURES 2026'
+          ]
+        },
+        {
+          id: 'cermin-arwah',
+          title: 'CERMIN ARWAH',
+          posterPaths: ['./assets/posters/cermin-arwah.jpg', 'cermin arwah.jpeg'],
+          tagline: 'Sebuah cermin yang menyimpan lebih dari sekadar bayangan',
+          genre: 'Horor Asia',
+          secondaryTag: 'Supernatural',
+          ageRating: 'D17+',
+          duration: 105,
+          score: '8.9',
+          price: 50000,
+          director: 'Rizky Pratama',
+          writer: 'Dinda Kusuma',
+          cast: 'Vania Putri, Bima Saputra',
+          fallbackTheme: 'cermin',
+          synopsis: 'Bingkai cermin berukir warisan keluarga mulai meneteskan darah setiap tengah malam. Arwah yang terperangkap di balik kaca memanggil Vania untuk menukar nyawa demi membebaskan kutukan turun-temurun.',
+          teaserLines: [
+            '"Sebuah cermin yang menyimpan lebih dari sekadar bayangan..."',
+            '"Darah yang menetes dari bingkai emas itu memanggil namamu."',
+            'CERMIN ARWAH — LANGIT PICTURES 2026'
+          ]
+        },
+        {
+          id: 'bisikan-ruang',
+          title: 'BISIKAN RUANG',
+          posterPaths: ['./assets/posters/bisikan-ruang.jpg', 'bisikan ruang.jpeg'],
+          tagline: 'Sebuah teror yang selalu mengintai',
+          genre: 'Horor Barat',
+          secondaryTag: 'Supernatural',
+          ageRating: 'R13+',
+          duration: 102,
+          score: '8.6',
+          price: 45000,
+          director: 'Rizky Pratama',
+          writer: 'Dinda Kusuma',
+          cast: 'Nayla Putri, Arya Wibowo',
+          fallbackTheme: 'ruang',
+          synopsis: 'Dari balik celah pintu kamar yang sedikit terbuka dan tirai jendela yang berhembus dingin, sosok hitam berdiri mematung di sudut ruangan membisikkan rahasia kelam setiap penghuni rumah.',
+          teaserLines: [
+            '"Sebuah teror yang selalu mengintai di sudut kamarmu..."',
+            '"Pastikan pintu kamar benar-benar terkunci sebelum matamu terpejam."',
+            'BISIKAN RUANG — LANGIT PICTURES 2026'
+          ]
+        },
+        {
+          id: 'labirin-kewarasan',
+          title: 'LABIRIN KEWARASAN',
+          posterPaths: ['./assets/posters/labirin-kewarasan.jpg', 'labirin kewarasan.jpeg'],
+          tagline: 'Sebuah film horor yang menyesatkan pikiran',
+          genre: 'Psychological Horror',
+          secondaryTag: 'Thriller',
+          ageRating: 'D17+',
+          duration: 118,
+          score: '9.0',
+          price: 55000,
+          director: 'Rizky Pratama',
+          writer: 'Dinda Kusuma',
+          cast: 'Nayla Putri, Arya Wibowo',
+          fallbackTheme: 'labirin',
+          synopsis: 'Terjebak di dalam labirin dinding batu raksasa yang lorongnya terus berubah bentuk, satu-satunya pintu cahaya di kejauhan justru membawa pikiran menuju jurang kegilaan tanpa jalan pulang.',
+          teaserLines: [
+            '"Sebuah film horor yang menyesatkan pikiran..."',
+            '"Setiap belokan membawamu kembali ke titik awal ketakutanmu."',
+            'LABIRIN KEWARASAN — LANGIT PICTURES 2026'
+          ]
+        },
+        {
+          id: 'jejak-tanpa-suara',
+          title: 'JEJAK TANPA SUARA',
+          posterPaths: ['./assets/posters/jejak-tanpa-suara.jpg', 'jejak tanpa suara.jpeg'],
+          tagline: 'Setiap langkah meninggalkan cerita',
+          genre: 'Thriller',
+          secondaryTag: 'Horor Asia',
+          ageRating: 'R13+',
+          duration: 104,
+          score: '8.8',
+          price: 50000,
+          director: 'Rizky Pratama',
+          writer: 'Dinda Kusuma',
+          cast: 'Nayla Putri, Arya Wibowo',
+          fallbackTheme: 'jejak',
+          synopsis: 'Di lorong panjang bangunan tua yang diterangi satu lampu gantung redup, deretan jejak kaki berdarah muncul perlahan mendekat tanpa terdengar suara langkah sedikit pun.',
+          teaserLines: [
+            '"Setiap langkah meninggalkan cerita yang tak pernah selesai..."',
+            '"Jejak darah itu berhenti tepat di belakang punggungmu."',
+            'JEJAK TANPA SUARA — LANGIT PICTURES 2026'
+          ]
+        }
+      ];
+
+      // 5 Kota & Daftar Bioskop
+      const CITIES_CINEMAS = {
+        'Jakarta': ['HORRORFLIX Grand Indonesia', 'HORRORFLIX Pondok Indah Mall', 'HORRORFLIX Kelapa Gading'],
+        'Bandung': ['HORRORFLIX Paris Van Java', 'HORRORFLIX Trans Studio Mall'],
+        'Surabaya': ['HORRORFLIX Tunjungan Plaza', 'HORRORFLIX Pakuwon Mall'],
+        'Medan': ['HORRORFLIX Centre Point', 'HORRORFLIX Sun Plaza'],
+        'Banda Aceh': ['HORRORFLIX Suzuya Mall Aceh', 'HORRORFLIX Hermes Palace Cinema']
+      };
+
+      const SHOW_DATES = [
+        { id: '2026-11-27', label: 'Hari Ini', sub: '27 Nov' },
+        { id: '2026-11-28', label: 'Sabtu', sub: '28 Nov' },
+        { id: '2026-11-29', label: 'Minggu', sub: '29 Nov' }
+      ];
+
+      const SHOW_TIMES = [
+        { time: '14:30', studio: 'Studio 1 (Dolby Atmos)' },
+        { time: '17:15', studio: 'Studio 2 (Regular 2D)' },
+        { time: '19:45', studio: 'Studio 1 (Dolby Atmos)' },
+        { time: '21:30', studio: 'Studio Terror 4DX' },
+        { time: '23:45', studio: 'Midnight Screening' }
+      ];
+
+      const BASE_RESERVED_SEATS = {
+        '14:30': ['A3', 'A4', 'C5', 'C6'],
+        '17:15': ['B2', 'B3', 'D4', 'E6', 'E7'],
+        '19:45': ['C3', 'C4', 'D5', 'D6', 'F1', 'F2'],
+        '21:30': ['B4', 'B5', 'C2', 'D3', 'E4', 'E5'],
+        '23:45': ['A1', 'A2', 'D4', 'D5', 'F7', 'F8']
+      };
+
+      // State Aplikasi
+      let customPostersMap = loadStorageJson(STORAGE_CUSTOM_POSTERS_KEY, {});
+      let customMoviesList = loadStorageJson(STORAGE_CUSTOM_MOVIES_KEY, []);
+      if (!Array.isArray(customMoviesList)) customMoviesList = [];
+
+      let activeGenre = 'Semua';
+      let searchKeyword = '';
+      let selectedMovieId = DEFAULT_MOVIES[0].id;
+      let selectedCity = 'Jakarta';
+      let selectedCinema = CITIES_CINEMAS['Jakarta'][0];
+      let selectedDate = SHOW_DATES[0].id;
+      let selectedTimeSlot = SHOW_TIMES[2];
+      let selectedSeats = [];
+      let selectedPaymentMethod = 'TRANSFER_BANK';
+      let trailerTimer = null;
+      let pendingTargetMovieId = null;
+      let newMovieCompressedDataUrl = '';
+
+      let ticketHistory = loadStorageJson(STORAGE_TICKETS_KEY, []);
+      let userBookedSeatsMap = loadStorageJson(STORAGE_BOOKED_SEATS_KEY, {});
+
+      function getAllMovies() {
+        return [...DEFAULT_MOVIES, ...customMoviesList];
+      }
+
+      function loadStorageJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed !== null && typeof parsed === 'object' ? parsed : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function saveStorageJson(key, data) {
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+          return true;
+        } catch (err) {
+          showToast('Kapasitas penyimpanan browser penuh. Gunakan ukuran foto yang lebih kecil.', 'warning');
+          return false;
+        }
+      }
+
+      function sanitizeInput(val) {
+        if (typeof val !== 'string') return '';
+        return val.replace(/[\u0000-\u001F\u007F<>]/g, '').trim();
+      }
+
+      function formatRupiah(num) {
+        return new Intl.NumberFormat('id-ID', {
+          style: 'currency',
+          currency: 'IDR',
+          maximumFractionDigits: 0
+        }).format(num);
+      }
+
+      // Kompresi Gambar Otomatis via Canvas agar ringan disimpan di LocalStorage
+      function compressImageFileToDataUrl(file, callback) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const maxW = 450;
+            const scale = Math.min(1, maxW / img.width);
+            const targetW = Math.round(img.width * scale);
+            const targetH = Math.round(img.height * scale);
+
+            const canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              callback(ev.target.result);
+              return;
+            }
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+            const compressed = canvas.toDataURL('image/jpeg', 0.8);
+            callback(compressed);
+          };
+          img.onerror = function () {
+            showToast('File gambar tidak dapat dibaca.', 'warning');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // ==================== INTRO LOADER ====================
+      const introLoaderEl = document.getElementById('introLoader');
+      const introProgressBarEl = document.getElementById('introProgressBar');
+      let introDismissed = false;
+
+      function dismissIntroLoader() {
+        if (introDismissed || !introLoaderEl) return;
+        introDismissed = true;
+        introLoaderEl.style.opacity = '0';
+        setTimeout(() => {
+          introLoaderEl.classList.add('hidden');
+        }, 650);
+      }
+
+      function startIntroLoader() {
+        if (!introLoaderEl || !introProgressBarEl) return;
+        requestAnimationFrame(() => {
+          introProgressBarEl.style.width = '100%';
+        });
+        setTimeout(dismissIntroLoader, 1250);
+      }
+
+      document.getElementById('btnSkipIntro').addEventListener('click', dismissIntroLoader);
+
+      // ==================== CANVAS PARTIKEL DEBU MELAYANG ====================
+      function initDustParticlesCanvas() {
+        const canvas = document.getElementById('dustCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        const particles = [];
+
+        function resizeCanvas() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        for (let i = 0; i < 42; i += 1) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 0.8 + Math.random() * 2.1,
+            vx: -0.25 + Math.random() * 0.5,
+            vy: -0.15 - Math.random() * 0.45,
+            alpha: 0.2 + Math.random() * 0.6,
+            isCrimson: i % 3 === 0
+          });
+        }
+
+        function animateDust() {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < particles.length; i += 1) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.y < -10) {
+              p.y = height + 10;
+              p.x = Math.random() * width;
+            }
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.isCrimson
+              ? `rgba(255, 16, 16, ${p.alpha})`
+              : `rgba(220, 220, 225, ${p.alpha * 0.45})`;
+            ctx.fill();
+          }
+          requestAnimationFrame(animateDust);
+        }
+
+        requestAnimationFrame(animateDust);
+      }
+
+      const heroParallaxCardEl = document.getElementById('heroParallaxCard');
+      if (heroParallaxCardEl) {
+        window.addEventListener('mousemove', (e) => {
+          if (window.innerWidth < 1024) return;
+          const xNorm = (e.clientX / window.innerWidth - 0.5) * 14;
+          const yNorm = (e.clientY / window.innerHeight - 0.5) * 14;
+          heroParallaxCardEl.style.transform = `perspective(900px) rotateY(${xNorm}deg) rotateX(${-yNorm}deg)`;
+        });
+      }
+
+      // ==================== RENDERER POSTER (CUSTOM UPLOAD -> LOCAL PATH -> SVG FALLBACK) ====================
+      function createFallbackPosterSvg(movie) {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', '0 0 300 400');
+        svg.setAttribute('class', 'w-full h-full object-cover block transition-transform duration-500 ease-out group-hover:scale-110');
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', `Poster ${movie.title}`);
+
+        const defs = document.createElementNS(svgNS, 'defs');
+        const grad = document.createElementNS(svgNS, 'linearGradient');
+        const gradId = `pgrad-${movie.id}-${Math.floor(Math.random() * 100000)}`;
+        grad.setAttribute('id', gradId);
+        grad.setAttribute('x1', '0%'); grad.setAttribute('y1', '0%');
+        grad.setAttribute('x2', '0%'); grad.setAttribute('y2', '100%');
+
+        const s1 = document.createElementNS(svgNS, 'stop');
+        s1.setAttribute('offset', '0%'); s1.setAttribute('stop-color', '#121214');
+        const s2 = document.createElementNS(svgNS, 'stop');
+        s2.setAttribute('offset', '55%'); s2.setAttribute('stop-color', '#3B0505');
+        const s3 = document.createElementNS(svgNS, 'stop');
+        s3.setAttribute('offset', '100%'); s3.setAttribute('stop-color', '#050505');
+        grad.append(s1, s2, s3);
+        defs.appendChild(grad);
+        svg.appendChild(defs);
+
+        const bg = document.createElementNS(svgNS, 'rect');
+        bg.setAttribute('width', '300'); bg.setAttribute('height', '400');
+        bg.setAttribute('fill', `url(#${gradId})`);
+        svg.appendChild(bg);
+
+        const studioTop = document.createElementNS(svgNS, 'text');
+        studioTop.setAttribute('x', '150'); studioTop.setAttribute('y', '26');
+        studioTop.setAttribute('text-anchor', 'middle');
+        studioTop.setAttribute('fill', '#D4D4D8');
+        studioTop.setAttribute('font-size', '8.5');
+        studioTop.setAttribute('letter-spacing', '2.5');
+        studioTop.textContent = 'LANGIT PICTURES MEMPERSEMBAHKAN';
+        svg.appendChild(studioTop);
+
+        const art = document.createElementNS(svgNS, 'g');
+        if (movie.fallbackTheme === 'kafan') {
+          const door = document.createElementNS(svgNS, 'rect');
+          door.setAttribute('x', '95'); door.setAttribute('y', '68');
+          door.setAttribute('width', '110'); door.setAttribute('height', '175');
+          door.setAttribute('fill', '#09090B'); door.setAttribute('stroke', '#3F3F46');
+          const shroud = document.createElementNS(svgNS, 'path');
+          shroud.setAttribute('d', 'M150 92 C132 92 120 135 112 238 L188 238 C180 135 168 92 150 92 Z');
+          shroud.setAttribute('fill', '#A1A1AA'); shroud.setAttribute('fill-opacity', '0.78');
+          const mound = document.createElementNS(svgNS, 'path');
+          mound.setAttribute('d', 'M20 265 Q150 205 280 265 L280 340 L20 340 Z');
+          mound.setAttribute('fill', '#71717A'); mound.setAttribute('fill-opacity', '0.65');
+          art.append(door, shroud, mound);
+        } else if (movie.fallbackTheme === 'hollow' || movie.fallbackTheme === 'cermin') {
+          const mirror = document.createElementNS(svgNS, 'rect');
+          mirror.setAttribute('x', '115'); mirror.setAttribute('y', '72');
+          mirror.setAttribute('width', '118'); mirror.setAttribute('height', '165');
+          mirror.setAttribute('rx', '16');
+          mirror.setAttribute('fill', '#18181B');
+          mirror.setAttribute('stroke', movie.fallbackTheme === 'cermin' ? '#991B1B' : '#52525B');
+          mirror.setAttribute('stroke-width', '5');
+          const silhouette = document.createElementNS(svgNS, 'path');
+          silhouette.setAttribute('d', 'M95 250 C95 155 125 115 145 115 C165 115 188 155 192 250 Z');
+          silhouette.setAttribute('fill', '#050505');
+          art.append(mirror, silhouette);
+        } else if (movie.fallbackTheme === 'ruang') {
+          const win = document.createElementNS(svgNS, 'rect');
+          win.setAttribute('x', '85'); win.setAttribute('y', '72');
+          win.setAttribute('width', '90'); win.setAttribute('height', '135');
+          win.setAttribute('fill', '#27272A');
+          const ghost = document.createElementNS(svgNS, 'ellipse');
+          ghost.setAttribute('cx', '168'); ghost.setAttribute('cy', '165');
+          ghost.setAttribute('rx', '22'); ghost.setAttribute('ry', '58');
+          ghost.setAttribute('fill', '#09090B');
+          art.append(win, ghost);
+        } else if (movie.fallbackTheme === 'labirin') {
+          const mazeL = document.createElementNS(svgNS, 'polygon');
+          mazeL.setAttribute('points', '0,100 115,155 115,280 0,320');
+          mazeL.setAttribute('fill', '#18181B');
+          const mazeR = document.createElementNS(svgNS, 'polygon');
+          mazeR.setAttribute('points', '300,100 185,155 185,280 300,320');
+          mazeR.setAttribute('fill', '#18181B');
+          const exitDoor = document.createElementNS(svgNS, 'rect');
+          exitDoor.setAttribute('x', '143'); exitDoor.setAttribute('y', '74');
+          exitDoor.setAttribute('width', '14'); exitDoor.setAttribute('height', '24');
+          exitDoor.setAttribute('fill', '#E4E4E7');
+          const girl = document.createElementNS(svgNS, 'path');
+          girl.setAttribute('d', 'M150 155 C132 155 118 205 114 275 L186 275 C182 205 168 155 150 155 Z');
+          girl.setAttribute('fill', '#050505');
+          art.append(mazeL, mazeR, exitDoor, girl);
+        } else {
+          const hall = document.createElementNS(svgNS, 'polygon');
+          hall.setAttribute('points', '110,80 190,80 260,310 40,310');
+          hall.setAttribute('fill', '#18181B');
+          const lamp = document.createElementNS(svgNS, 'circle');
+          lamp.setAttribute('cx', '168'); lamp.setAttribute('cy', '88');
+          lamp.setAttribute('r', '10'); lamp.setAttribute('fill', '#F4F4F5');
+          for (let s = 0; s < 5; s += 1) {
+            const step = document.createElementNS(svgNS, 'ellipse');
+            step.setAttribute('cx', String(165 - s * 4));
+            step.setAttribute('cy', String(175 + s * 24));
+            step.setAttribute('rx', String(6 + s));
+            step.setAttribute('ry', String(3 + s * 0.5));
+            step.setAttribute('fill', '#991B1B');
+            art.appendChild(step);
+          }
+          art.append(hall, lamp);
+        }
+        svg.appendChild(art);
+
+        const bottomFade = document.createElementNS(svgNS, 'rect');
+        bottomFade.setAttribute('x', '0'); bottomFade.setAttribute('y', '235');
+        bottomFade.setAttribute('width', '300'); bottomFade.setAttribute('height', '165');
+        bottomFade.setAttribute('fill', '#050505'); bottomFade.setAttribute('fill-opacity', '0.92');
+        svg.appendChild(bottomFade);
+
+        const words = movie.title.split(' ');
+        const firstWord = words[0];
+        const restWords = words.slice(1).join(' ');
+
+        const t1 = document.createElementNS(svgNS, 'text');
+        t1.setAttribute('x', '150');
+        t1.setAttribute('y', restWords ? '286' : '305');
+        t1.setAttribute('text-anchor', 'middle');
+        t1.setAttribute('fill', '#F4F4F5');
+        t1.setAttribute('font-size', '24');
+        t1.setAttribute('font-weight', '900');
+        t1.textContent = firstWord.slice(0, 14);
+        svg.appendChild(t1);
+
+        if (restWords) {
+          const t2 = document.createElementNS(svgNS, 'text');
+          t2.setAttribute('x', '150');
+          t2.setAttribute('y', '316');
+          t2.setAttribute('text-anchor', 'middle');
+          t2.setAttribute('fill', '#FF1010');
+          t2.setAttribute('font-size', '22');
+          t2.setAttribute('font-weight', '900');
+          t2.textContent = restWords.slice(0, 16);
+          svg.appendChild(t2);
+        }
+
+        const releaseTxt = document.createElementNS(svgNS, 'text');
+        releaseTxt.setAttribute('x', '150'); releaseTxt.setAttribute('y', '350');
+        releaseTxt.setAttribute('text-anchor', 'middle');
+        releaseTxt.setAttribute('fill', '#E4E4E7');
+        releaseTxt.setAttribute('font-size', '11');
+        releaseTxt.setAttribute('letter-spacing', '2');
+        releaseTxt.textContent = 'SEGERA DI BIOSKOP • 2026';
+        svg.appendChild(releaseTxt);
+
+        const creditTxt = document.createElementNS(svgNS, 'text');
+        creditTxt.setAttribute('x', '150'); creditTxt.setAttribute('y', '374');
+        creditTxt.setAttribute('text-anchor', 'middle');
+        creditTxt.setAttribute('fill', '#A1A1AA');
+        creditTxt.setAttribute('font-size', '7.5');
+        creditTxt.textContent = `SUTRADARA ${(movie.director || 'RIZKY PRATAMA').toUpperCase()}`;
+        svg.appendChild(creditTxt);
+
+        return svg;
+      }
+
+      // Memuat poster secara berurutan: Custom LocalStorage -> Path 1 -> Path 2 -> SVG Fallback
+      function createPosterMediaElement(movie) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'w-full h-full relative overflow-hidden bg-[#050505]';
+
+        const candidates = [];
+        if (customPostersMap[movie.id]) {
+          candidates.push(customPostersMap[movie.id]);
+        }
+        if (Array.isArray(movie.posterPaths)) {
+          movie.posterPaths.forEach(p => candidates.push(p));
+        }
+
+        if (candidates.length === 0) {
+          wrapper.appendChild(createFallbackPosterSvg(movie));
+          return wrapper;
+        }
+
+        let attemptIndex = 0;
+        const img = document.createElement('img');
+        img.alt = `Poster Film ${movie.title}`;
+        img.className = 'w-full h-full object-cover block transition-transform duration-500 ease-out group-hover:scale-110';
+        img.loading = 'lazy';
+
+        img.addEventListener('error', () => {
+          attemptIndex += 1;
+          if (attemptIndex < candidates.length) {
+            img.src = candidates[attemptIndex];
+          } else {
+            wrapper.textContent = '';
+            wrapper.appendChild(createFallbackPosterSvg(movie));
+          }
+        });
+
+        img.src = candidates[0];
+        wrapper.appendChild(img);
+        return wrapper;
+      }
+
+      // ==================== RENDER FILTER GENRE & KATALOG FILM ====================
+      const genreFilterBarEl = document.getElementById('genreFilterBar');
+      const searchMovieInputEl = document.getElementById('searchMovieInput');
+      const movieGridEl = document.getElementById('movieGrid');
+      const movieResultCountEl = document.getElementById('movieResultCount');
+      const movieEmptyStateEl = document.getElementById('movieEmptyState');
+      const btnResetMoviesEl = document.getElementById('btnResetMovies');
+      const btnEmptyResetEl = document.getElementById('btnEmptyReset');
+      const quickPosterInputEl = document.getElementById('quickPosterInput');
+
+      quickPosterInputEl.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !pendingTargetMovieId) return;
+        if (!file.type.startsWith('image/')) {
+          showToast('File harus berupa gambar (.jpg, .jpeg, .png, .webp).', 'warning');
+          return;
+        }
+
+        const targetId = pendingTargetMovieId;
+        compressImageFileToDataUrl(file, (compressedDataUrl) => {
+          customPostersMap[targetId] = compressedDataUrl;
+          saveStorageJson(STORAGE_CUSTOM_POSTERS_KEY, customPostersMap);
+          refreshAllMovieViews();
+          showToast(`Poster "${file.name}" berhasil dipasang & disimpan!`, 'success');
+        });
+
+        quickPosterInputEl.value = '';
+        pendingTargetMovieId = null;
+      });
+
+      function triggerQuickPosterUpload(movieId) {
+        pendingTargetMovieId = movieId;
+        quickPosterInputEl.click();
+      }
+
+      function renderGenreFilters() {
+        genreFilterBarEl.textContent = '';
+        GENRES.forEach(genre => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'tab');
+          const isSelected = activeGenre === genre;
+          btn.setAttribute('aria-selected', String(isSelected));
+          btn.textContent = genre;
+          btn.className = isSelected
+            ? 'whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#FF1010] text-white glow-neon transition-all cursor-pointer'
+            : 'whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#0C0708] text-zinc-300 hover:bg-[#690000]/55 hover:text-white border border-[#690000]/70 transition-all cursor-pointer';
+
+          btn.addEventListener('click', () => {
+            activeGenre = genre;
+            renderGenreFilters();
+            renderMovies();
+          });
+          genreFilterBarEl.appendChild(btn);
+        });
+      }
+
+      function renderMovies() {
+        const allMovies = getAllMovies();
+        const q = sanitizeInput(searchKeyword).toLowerCase();
+        const filtered = allMovies.filter(m => {
+          const matchGenre =
+            activeGenre === 'Semua' ||
+            m.genre === activeGenre ||
+            m.secondaryTag === activeGenre;
+          const matchSearch =
+            !q ||
+            m.title.toLowerCase().includes(q) ||
+            (m.director && m.director.toLowerCase().includes(q)) ||
+            (m.cast && m.cast.toLowerCase().includes(q)) ||
+            m.genre.toLowerCase().includes(q) ||
+            (m.tagline && m.tagline.toLowerCase().includes(q));
+          return matchGenre && matchSearch;
+        });
+
+        movieGridEl.textContent = '';
+        const hasFilter = activeGenre !== 'Semua' || q.length > 0;
+        btnResetMoviesEl.classList.toggle('hidden', !hasFilter);
+
+        if (filtered.length === 0) {
+          movieEmptyStateEl.classList.remove('hidden');
+          movieResultCountEl.textContent = '0 film ditemukan';
+          return;
+        }
+
+        movieEmptyStateEl.classList.add('hidden');
+        movieResultCountEl.textContent = `Menampilkan ${filtered.length} dari ${allMovies.length} film horor terbaru`;
+
+        filtered.forEach(movie => {
+          const card = document.createElement('article');
+          card.className = 'group rounded-2xl bg-[#0C0708] border border-[#690000]/70 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 glow-neon-hover';
+
+          // Poster Wrapper
+          const posterBox = document.createElement('div');
+          posterBox.className = 'relative aspect-[3/4] w-full overflow-hidden bg-[#050505]';
+          posterBox.appendChild(createPosterMediaElement(movie));
+
+          const hoverOverlay = document.createElement('div');
+          hoverOverlay.className = 'absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-black/30 opacity-50 group-hover:opacity-80 transition-opacity duration-300 pointer-events-none';
+          posterBox.appendChild(hoverOverlay);
+
+          // Badge Atas (Rating Usia + Skor)
+          const topBadges = document.createElement('div');
+          topBadges.className = 'absolute top-3 inset-x-3 flex items-center justify-between pointer-events-none';
+
+          const agePill = document.createElement('span');
+          agePill.className = 'px-2.5 py-1 rounded-lg bg-[#FF1010] text-white text-xs font-extrabold shadow';
+          agePill.textContent = movie.ageRating;
+
+          const scorePill = document.createElement('span');
+          scorePill.className = 'px-2.5 py-1 rounded-lg bg-[#050505]/90 backdrop-blur text-amber-300 text-xs font-bold border border-[#690000]';
+          scorePill.textContent = `★ ${movie.score}`;
+
+          topBadges.append(agePill, scorePill);
+          posterBox.appendChild(topBadges);
+
+          // Tombol Ganti Poster Langsung di Pojok Kanan Bawah Poster (Selalu Mudah Diakses)
+          const btnChangePoster = document.createElement('button');
+          btnChangePoster.type = 'button';
+          btnChangePoster.className = 'absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#050505]/90 hover:bg-[#FF1010] border border-[#FF1010]/70 text-[11px] font-extrabold text-white shadow-lg transition-all cursor-pointer';
+          btnChangePoster.textContent = 'Ganti Poster';
+          btnChangePoster.addEventListener('click', (e) => {
+            e.stopPropagation();
+            triggerQuickPosterUpload(movie.id);
+          });
+          posterBox.appendChild(btnChangePoster);
+
+          // Body Kartu
+          const body = document.createElement('div');
+          body.className = 'p-5 flex-1 flex flex-col justify-between space-y-4';
+
+          const info = document.createElement('div');
+          info.className = 'space-y-2';
+
+          const metaRow = document.createElement('div');
+          metaRow.className = 'flex items-center justify-between text-xs font-semibold text-zinc-400';
+
+          const genreSpan = document.createElement('span');
+          genreSpan.className = 'text-[#FF1010] font-bold';
+          genreSpan.textContent = movie.secondaryTag ? `${movie.genre} • ${movie.secondaryTag}` : movie.genre;
+
+          const durSpan = document.createElement('span');
+          durSpan.textContent = `${movie.duration} Menit`;
+
+          metaRow.append(genreSpan, durSpan);
+
+          const titleEl = document.createElement('h3');
+          titleEl.className = 'font-horror text-xl font-extrabold text-white leading-snug group-hover:text-[#FF1010] transition-colors';
+          titleEl.textContent = movie.title;
+
+          const synEl = document.createElement('p');
+          synEl.className = 'text-xs sm:text-sm text-zinc-400 line-clamp-2 leading-relaxed';
+          synEl.textContent = movie.synopsis;
+
+          info.append(metaRow, titleEl, synEl);
+
+          // Footer Kartu
+          const footer = document.createElement('div');
+          footer.className = 'pt-3 border-t border-zinc-800/90 flex items-center justify-between gap-2';
+
+          const priceBox = document.createElement('div');
+          const priceLabel = document.createElement('span');
+          priceLabel.className = 'text-[11px] text-zinc-500 block';
+          priceLabel.textContent = 'Harga Tiket';
+          const priceVal = document.createElement('span');
+          priceVal.className = 'text-base font-extrabold text-white';
+          priceVal.textContent = formatRupiah(movie.price);
+          priceBox.append(priceLabel, priceVal);
+
+          const btnDetail = document.createElement('button');
+          btnDetail.type = 'button';
+          btnDetail.className = 'px-4 py-2.5 rounded-xl bg-[#690000] hover:bg-[#FF1010] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer';
+          btnDetail.textContent = 'Lihat Detail';
+          btnDetail.addEventListener('click', () => openMovieDetail(movie));
+
+          footer.append(priceBox, btnDetail);
+          body.append(info, footer);
+          card.append(posterBox, body);
+          movieGridEl.appendChild(card);
+        });
+      }
+
+      // ==================== MODAL 0: MANAJER POSTER & TAMBAH FILM BARU ====================
+      const catalogManagerModalEl = document.getElementById('catalogManagerModal');
+      const mgrPanelPostersEl = document.getElementById('mgrPanelPosters');
+      const mgrPanelAddMovieEl = document.getElementById('mgrPanelAddMovie');
+      const mgrPosterListEl = document.getElementById('mgrPosterList');
+      const mgrMovieCountBadgeEl = document.getElementById('mgrMovieCountBadge');
+      const newMoviePosterFileInputEl = document.getElementById('newMoviePosterFileInput');
+      const newMoviePosterPreviewEl = document.getElementById('newMoviePosterPreview');
+
+      function switchCatalogMgrTab(tabKey) {
+        document.querySelectorAll('.mgr-tab-btn').forEach(btn => {
+          const isAct = btn.getAttribute('data-mgrtab') === tabKey;
+          btn.className = isAct
+            ? 'mgr-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-[#690000] text-white border-t border-x border-[#FF1010] cursor-pointer'
+            : 'mgr-tab-btn px-4 py-2.5 rounded-t-xl text-xs font-bold bg-[#050505] text-zinc-300 hover:text-white border-t border-x border-zinc-800 cursor-pointer';
+        });
+
+        if (tabKey === 'add-movie') {
+          mgrPanelPostersEl.classList.add('hidden');
+          mgrPanelAddMovieEl.classList.remove('hidden');
+        } else {
+          mgrPanelAddMovieEl.classList.add('hidden');
+          mgrPanelPostersEl.classList.remove('hidden');
+          renderManagerPosterList();
+        }
+      }
+
+      function renderManagerPosterList() {
+        const allMovies = getAllMovies();
+        mgrMovieCountBadgeEl.textContent = String(allMovies.length);
+        mgrPosterListEl.textContent = '';
+
+        allMovies.forEach(movie => {
+          const row = document.createElement('div');
+          row.className = 'rounded-xl bg-[#050505] border border-[#690000]/75 p-3.5 flex items-center gap-3.5';
+
+          const thumbWrap = document.createElement('div');
+          thumbWrap.className = 'w-16 h-22 aspect-[3/4] rounded-lg overflow-hidden border border-[#690000] shrink-0 bg-black';
+          thumbWrap.appendChild(createPosterMediaElement(movie));
+
+          const meta = document.createElement('div');
+          meta.className = 'flex-1 min-w-0 space-y-1.5';
+
+          const titleEl = document.createElement('h4');
+          titleEl.className = 'font-horror text-sm font-extrabold text-white truncate';
+          titleEl.textContent = movie.title;
+
+          const pathEl = document.createElement('p');
+          pathEl.className = 'text-[11px] font-mono text-zinc-400 truncate';
+          const defaultPath = Array.isArray(movie.posterPaths) && movie.posterPaths[0] ? movie.posterPaths[0] : 'Custom Upload';
+          pathEl.textContent = customPostersMap[movie.id] ? 'Status: Foto Kustom Terpasang' : `Path VS Code: ${defaultPath}`;
+
+          const btnGroup = document.createElement('div');
+          btnGroup.className = 'flex flex-wrap items-center gap-2 pt-1';
+
+          const btnUpload = document.createElement('button');
+          btnUpload.type = 'button';
+          btnUpload.className = 'px-3 py-1.5 rounded-lg bg-[#FF1010] hover:bg-[#d90b0b] text-white text-[11px] font-extrabold cursor-pointer';
+          btnUpload.textContent = 'Pilih Foto dari Perangkat';
+          btnUpload.addEventListener('click', () => triggerQuickPosterUpload(movie.id));
+
+          btnGroup.appendChild(btnUpload);
+
+          if (customPostersMap[movie.id]) {
+            const btnRestore = document.createElement('button');
+            btnRestore.type = 'button';
+            btnRestore.className = 'px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-[11px] font-bold text-zinc-300 cursor-pointer';
+            btnRestore.textContent = 'Bawaan';
+            btnRestore.addEventListener('click', () => {
+              delete customPostersMap[movie.id];
+              saveStorageJson(STORAGE_CUSTOM_POSTERS_KEY, customPostersMap);
+              refreshAllMovieViews();
+              showToast(`Poster ${movie.title} dikembalikan ke bawaan.`, 'info');
+            });
+            btnGroup.appendChild(btnRestore);
+          }
+
+          meta.append(titleEl, pathEl, btnGroup);
+          row.append(thumbWrap, meta);
+          mgrPosterListEl.appendChild(row);
+        });
+      }
+
+      document.querySelectorAll('.mgr-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchCatalogMgrTab(btn.getAttribute('data-mgrtab'));
+        });
+      });
+
+      document.getElementById('btnSelectNewMoviePoster').addEventListener('click', () => {
+        newMoviePosterFileInputEl.click();
+      });
+
+      newMoviePosterFileInputEl.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          showToast('File harus berupa gambar (.jpg, .png, .webp).', 'warning');
+          return;
+        }
+        compressImageFileToDataUrl(file, (compressedUrl) => {
+          newMovieCompressedDataUrl = compressedUrl;
+          newMoviePosterPreviewEl.textContent = '';
+          const previewImg = document.createElement('img');
+          previewImg.src = compressedUrl;
+          previewImg.alt = 'Pratinjau Poster Baru';
+          previewImg.className = 'w-full h-full object-cover rounded-xl';
+          newMoviePosterPreviewEl.appendChild(previewImg);
+          showToast('Foto poster baru siap disimpan!', 'success');
+        });
+      });
+
+      document.getElementById('btnSaveNewMovie').addEventListener('click', () => {
+        const titleRaw = sanitizeInput(document.getElementById('newMovieTitle').value);
+        const genreVal = sanitizeInput(document.getElementById('newMovieGenre').value) || 'Horor Indonesia';
+        const ageVal = sanitizeInput(document.getElementById('newMovieAge').value) || 'D17+';
+        const durNum = parseInt(document.getElementById('newMovieDuration').value, 10) || 110;
+        const dirVal = sanitizeInput(document.getElementById('newMovieDirector').value) || 'Rizky Pratama';
+        const castVal = sanitizeInput(document.getElementById('newMovieCast').value) || 'Pemeran Pilihan';
+        const synVal = sanitizeInput(document.getElementById('newMovieSynopsis').value);
+
+        if (titleRaw.length < 2) {
+          showToast('Judul film wajib diisi minimal 2 karakter.', 'warning');
+          document.getElementById('newMovieTitle').focus();
+          return;
+        }
+        if (synVal.length < 10) {
+          showToast('Sinopsis film wajib diisi minimal 10 karakter.', 'warning');
+          document.getElementById('newMovieSynopsis').focus();
+          return;
+        }
+
+        const newId = `custom-${Date.now()}`;
+        const newMovieObj = {
+          id: newId,
+          title: titleRaw.toUpperCase(),
+          posterPaths: [],
+          tagline: 'Tayang Eksklusif di HORRORFLIX TICKETS',
+          genre: genreVal,
+          secondaryTag: 'Supernatural',
+          ageRating: ageVal,
+          duration: Math.max(60, Math.min(240, durNum)),
+          score: '8.9',
+          price: 50000,
+          director: dirVal,
+          writer: 'Tim Naskah Studio',
+          cast: castVal,
+          fallbackTheme: 'cermin',
+          synopsis: synVal,
+          teaserLines: [
+            `"${synVal.slice(0, 75)}..."`,
+            `${titleRaw.toUpperCase()} — SEGERA TAYANG`
+          ]
+        };
+
+        if (newMovieCompressedDataUrl) {
+          customPostersMap[newId] = newMovieCompressedDataUrl;
+          saveStorageJson(STORAGE_CUSTOM_POSTERS_KEY, customPostersMap);
+        }
+
+        customMoviesList.push(newMovieObj);
+        saveStorageJson(STORAGE_CUSTOM_MOVIES_KEY, customMoviesList);
+
+        // Reset Form
+        document.getElementById('newMovieTitle').value = '';
+        document.getElementById('newMovieCast').value = '';
+        document.getElementById('newMovieSynopsis').value = '';
+        newMovieCompressedDataUrl = '';
+        newMoviePosterPreviewEl.textContent = '';
+        const resetHint = document.createElement('span');
+        resetHint.className = 'text-xs text-zinc-400';
+        resetHint.textContent = 'Belum ada foto dipilih';
+        newMoviePosterPreviewEl.appendChild(resetHint);
+
+        refreshAllMovieViews();
+        switchCatalogMgrTab('manage-posters');
+        showToast(`Film "${newMovieObj.title}" berhasil ditambahkan ke katalog!`, 'success');
+      });
+
+      document.getElementById('btnResetAllCustomPosters').addEventListener('click', () => {
+        customPostersMap = {};
+        saveStorageJson(STORAGE_CUSTOM_POSTERS_KEY, customPostersMap);
+        refreshAllMovieViews();
+        showToast('Seluruh poster dikembalikan ke file lokal bawaan.', 'info');
+      });
+
+      function openCatalogManagerModal(defaultTab) {
+        switchCatalogMgrTab(defaultTab || 'manage-posters');
+        catalogManagerModalEl.classList.remove('hidden');
+        catalogManagerModalEl.classList.add('flex');
+      }
+
+      function closeCatalogManagerModal() {
+        catalogManagerModalEl.classList.add('hidden');
+        catalogManagerModalEl.classList.remove('flex');
+      }
+
+      document.getElementById('btnOpenCatalogManager').addEventListener('click', () => openCatalogManagerModal('manage-posters'));
+      document.getElementById('btnSectionCatalogManager').addEventListener('click', () => openCatalogManagerModal('manage-posters'));
+      document.getElementById('btnMobileCatalogMgr').addEventListener('click', () => {
+        mobileMenuDrawerEl.classList.add('hidden');
+        openCatalogManagerModal('manage-posters');
+      });
+      document.getElementById('btnCloseCatalogMgr').addEventListener('click', closeCatalogManagerModal);
+      catalogManagerModalEl.addEventListener('click', (e) => {
+        if (e.target === catalogManagerModalEl) closeCatalogManagerModal();
+      });
+
+      // ==================== MODAL DETAIL FILM & TRAILER INTERAKTIF ====================
+      const movieDetailModalEl = document.getElementById('movieDetailModal');
+      const btnCloseDetailModalEl = document.getElementById('btnCloseDetailModal');
+      const btnDetailBookNowEl = document.getElementById('btnDetailBookNow');
+      const btnToggleTrailerPlayEl = document.getElementById('btnToggleTrailerPlay');
+      const trailerCaptionEl = document.getElementById('trailerCaption');
+      const trailerProgressWrapEl = document.getElementById('trailerProgressWrap');
+      const trailerProgressBarEl = document.getElementById('trailerProgressBar');
+      let currentDetailMovie = null;
+
+      function stopTrailerSimulation() {
+        if (trailerTimer) {
+          clearInterval(trailerTimer);
+          trailerTimer = null;
+        }
+        trailerCaptionEl.classList.remove('crimson-flicker', 'text-[#FF1010]');
+        trailerProgressWrapEl.classList.add('hidden');
+        trailerProgressBarEl.style.width = '0%';
+        btnToggleTrailerPlayEl.textContent = 'Putar Adegan Teaser';
+      }
+
+      function openMovieDetail(movie) {
+        currentDetailMovie = movie;
+        stopTrailerSimulation();
+
+        document.getElementById('detailAgeBadge').textContent = movie.ageRating;
+        document.getElementById('detailGenreText').textContent = movie.secondaryTag ? `${movie.genre} • ${movie.secondaryTag}` : movie.genre;
+        document.getElementById('detailTagline').textContent = `"${movie.tagline || 'Tayang di HORRORFLIX'}"`;
+        document.getElementById('detailTitle').textContent = movie.title;
+        document.getElementById('detailDuration').textContent = `${movie.duration} Menit`;
+        document.getElementById('detailRatingScore').textContent = `★ ${movie.score} / 10`;
+        document.getElementById('detailPriceInfo').textContent = formatRupiah(movie.price);
+        document.getElementById('detailSynopsis').textContent = movie.synopsis;
+        document.getElementById('detailCrew').textContent = `${movie.director} / ${movie.writer || 'Dinda Kusuma'}`;
+        document.getElementById('detailCast').textContent = movie.cast;
+        trailerCaptionEl.textContent = '"Klik tombol Putar Adegan Teaser untuk menyaksikan cuplikan atmosfer film..."';
+
+        const posterSlot = document.getElementById('detailPosterSlot');
+        posterSlot.textContent = '';
+        posterSlot.appendChild(createPosterMediaElement(movie));
+
+        movieDetailModalEl.classList.remove('hidden');
+        movieDetailModalEl.classList.add('flex');
+      }
+
+      function closeMovieDetail() {
+        stopTrailerSimulation();
+        movieDetailModalEl.classList.add('hidden');
+        movieDetailModalEl.classList.remove('flex');
+      }
+
+      btnToggleTrailerPlayEl.addEventListener('click', () => {
+        if (!currentDetailMovie) return;
+        if (trailerTimer) {
+          stopTrailerSimulation();
+          trailerCaptionEl.textContent = '"Teaser dijeda."';
+          return;
+        }
+
+        const lines = currentDetailMovie.teaserLines || ['"Teror segera dimulai..."'];
+        let step = 0;
+        btnToggleTrailerPlayEl.textContent = 'Hentikan Teaser';
+        trailerProgressWrapEl.classList.remove('hidden');
+        trailerCaptionEl.classList.add('crimson-flicker', 'text-[#FF1010]');
+        trailerCaptionEl.textContent = lines[0];
+        trailerProgressBarEl.style.width = '33%';
+
+        trailerTimer = setInterval(() => {
+          step += 1;
+          if (step >= lines.length) {
+            stopTrailerSimulation();
+            trailerCaptionEl.textContent = `"Teaser selesai — Pesan tiket ${currentDetailMovie.title} sekarang!"`;
+            return;
+          }
+          trailerCaptionEl.textContent = lines[step];
+          const pct = Math.min(100, Math.round(((step + 1) / lines.length) * 100));
+          trailerProgressBarEl.style.width = `${pct}%`;
+        }, 2100);
+      });
+
+      btnCloseDetailModalEl.addEventListener('click', closeMovieDetail);
+      movieDetailModalEl.addEventListener('click', (e) => {
+        if (e.target === movieDetailModalEl) closeMovieDetail();
+      });
+
+      btnDetailBookNowEl.addEventListener('click', () => {
+        if (!currentDetailMovie) return;
+        selectedMovieId = currentDetailMovie.id;
+        selectedSeats = [];
+        closeMovieDetail();
+        syncBookingControls();
+        document.getElementById('jadwal-section').scrollIntoView({ behavior: 'smooth' });
+        showToast(`Memilih jadwal & kursi untuk ${currentDetailMovie.title}`, 'info');
+      });
+
+      // ==================== JADWAL TAYANG & DENAH KURSI INTERAKTIF ====================
+      const selectMovieEl = document.getElementById('selectMovie');
+      const selectCityEl = document.getElementById('selectCity');
+      const selectCinemaEl = document.getElementById('selectCinema');
+      const dateSelectorEl = document.getElementById('dateSelector');
+      const timeSlotSelectorEl = document.getElementById('timeSlotSelector');
+      const seatMapContainerEl = document.getElementById('seatMapContainer');
+
+      function getScheduleKey() {
+        return `${selectedMovieId}|${selectedCity}|${selectedCinema}|${selectedDate}|${selectedTimeSlot.time}`;
+      }
+
+      function getReservedSeatsForCurrentSchedule() {
+        const base = BASE_RESERVED_SEATS[selectedTimeSlot.time] || [];
+        const userBooked = userBookedSeatsMap[getScheduleKey()] || [];
+        return Array.from(new Set([...base, ...userBooked]));
+      }
+
+      function populateMovieDropdown() {
+        const allMovies = getAllMovies();
+        selectMovieEl.textContent = '';
+        allMovies.forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m.id;
+          opt.textContent = `${m.title} (${m.ageRating})`;
+          if (m.id === selectedMovieId) opt.selected = true;
+          selectMovieEl.appendChild(opt);
+        });
+      }
+
+      function populateCityDropdown() {
+        selectCityEl.textContent = '';
+        Object.keys(CITIES_CINEMAS).forEach(city => {
+          const opt = document.createElement('option');
+          opt.value = city;
+          opt.textContent = city;
+          if (city === selectedCity) opt.selected = true;
+          selectCityEl.appendChild(opt);
+        });
+      }
+
+      function populateCinemaDropdown() {
+        const cinemas = CITIES_CINEMAS[selectedCity] || [];
+        if (!cinemas.includes(selectedCinema)) {
+          selectedCinema = cinemas[0];
+        }
+        selectCinemaEl.textContent = '';
+        cinemas.forEach(cinema => {
+          const opt = document.createElement('option');
+          opt.value = cinema;
+          opt.textContent = cinema;
+          if (cinema === selectedCinema) opt.selected = true;
+          selectCinemaEl.appendChild(opt);
+        });
+      }
+
+      function renderDateButtons() {
+        dateSelectorEl.textContent = '';
+        SHOW_DATES.forEach(d => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isSelected = d.id === selectedDate;
+          btn.className = isSelected
+            ? 'p-2.5 rounded-xl bg-[#FF1010] text-white font-bold text-center glow-neon transition-all cursor-pointer'
+            : 'p-2.5 rounded-xl bg-[#050505] hover:bg-[#690000]/50 text-zinc-300 border border-zinc-800 text-center transition-all cursor-pointer';
+
+          const top = document.createElement('span');
+          top.className = 'block text-[11px] opacity-85';
+          top.textContent = d.label;
+
+          const sub = document.createElement('span');
+          sub.className = 'block text-xs sm:text-sm font-extrabold mt-0.5';
+          sub.textContent = d.sub;
+
+          btn.append(top, sub);
+          btn.addEventListener('click', () => {
+            selectedDate = d.id;
+            selectedSeats = [];
+            renderDateButtons();
+            renderSeatMap();
+            updatePriceSummary();
+          });
+          dateSelectorEl.appendChild(btn);
+        });
+      }
+
+      function renderTimeSlots() {
+        timeSlotSelectorEl.textContent = '';
+        SHOW_TIMES.forEach(slot => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isSelected = slot.time === selectedTimeSlot.time;
+          btn.className = isSelected
+            ? 'px-3 py-2.5 rounded-xl bg-[#690000] border-2 border-[#FF1010] text-white font-extrabold text-xs sm:text-sm glow-neon transition-all cursor-pointer'
+            : 'px-3 py-2.5 rounded-xl bg-[#050505] hover:bg-[#690000]/45 border border-zinc-800 text-zinc-300 font-bold text-xs sm:text-sm transition-all cursor-pointer';
+
+          btn.textContent = slot.time;
+          btn.addEventListener('click', () => {
+            selectedTimeSlot = slot;
+            selectedSeats = [];
+            renderTimeSlots();
+            renderSeatMap();
+            updatePriceSummary();
+          });
+          timeSlotSelectorEl.appendChild(btn);
+        });
+
+        document.getElementById('studioBadgeInfo').textContent = selectedTimeSlot.studio;
+      }
+
+      function renderSeatMap() {
+        const rows = ['A', 'B', 'C', 'D', 'E', 'F'];
+        const cols = [1, 2, 3, 4, 5, 6, 7, 8];
+        const reserved = getReservedSeatsForCurrentSchedule();
+
+        seatMapContainerEl.textContent = '';
+        let availableCount = 0;
+
+        rows.forEach(rowLetter => {
+          const rowDiv = document.createElement('div');
+          rowDiv.className = 'flex items-center justify-center gap-1.5 sm:gap-2';
+
+          const rowLabel = document.createElement('span');
+          rowLabel.className = 'w-5 text-xs font-extrabold text-zinc-500 text-center';
+          rowLabel.textContent = rowLetter;
+          rowDiv.appendChild(rowLabel);
+
+          cols.forEach(colNum => {
+            if (colNum === 5) {
+              const aisle = document.createElement('span');
+              aisle.className = 'w-4 sm:w-6 inline-block';
+              rowDiv.appendChild(aisle);
+            }
+
+            const seatCode = `${rowLetter}${colNum}`;
+            const isReserved = reserved.includes(seatCode);
+            const isSelected = selectedSeats.includes(seatCode);
+
+            if (!isReserved) availableCount += 1;
+
+            const seatBtn = document.createElement('button');
+            seatBtn.type = 'button';
+            seatBtn.textContent = seatCode;
+            seatBtn.setAttribute('aria-label', `Kursi ${seatCode} ${isReserved ? 'Sudah Dipesan' : isSelected ? 'Dipilih' : 'Tersedia'}`);
+
+            if (isReserved) {
+              seatBtn.disabled = true;
+              seatBtn.className = 'w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#3F3F46] text-zinc-300 opacity-65 text-[11px] font-bold cursor-not-allowed';
+            } else if (isSelected) {
+              seatBtn.className = 'w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#FF1010] text-white text-[11px] font-extrabold ring-2 ring-[#FF1010]/75 scale-105 transition-transform cursor-pointer glow-neon';
+            } else {
+              seatBtn.className = 'w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#10B981] hover:bg-emerald-400 text-[#050505] text-[11px] font-extrabold transition-all cursor-pointer';
+            }
+
+            if (!isReserved) {
+              seatBtn.addEventListener('click', () => {
+                toggleSeatSelection(seatCode);
+              });
+            }
+
+            rowDiv.appendChild(seatBtn);
+          });
+
+          seatMapContainerEl.appendChild(rowDiv);
+        });
+
+        document.getElementById('availSeatCounter').textContent = String(availableCount);
+      }
+
+      function toggleSeatSelection(seatCode) {
+        const idx = selectedSeats.indexOf(seatCode);
+        if (idx > -1) {
+          selectedSeats.splice(idx, 1);
+        } else {
+          if (selectedSeats.length >= 6) {
+            showToast('Maksimal 6 kursi per transaksi pemesanan.', 'warning');
+            return;
+          }
+          selectedSeats.push(seatCode);
+          selectedSeats.sort();
+        }
+        renderSeatMap();
+        updatePriceSummary();
+      }
+
+      function getCurrentMovie() {
+        const all = getAllMovies();
+        return all.find(m => m.id === selectedMovieId) || all[0];
+      }
+
+      function updatePriceSummary() {
+        const movie = getCurrentMovie();
+        const qty = selectedSeats.length;
+        const ticketSubtotal = movie.price * qty;
+        const serviceFee = SERVICE_FEE_PER_TICKET * qty;
+        const grandTotal = ticketSubtotal + serviceFee;
+
+        document.getElementById('unitPriceDisplay').textContent = formatRupiah(movie.price);
+        document.getElementById('selectedSeatCount').textContent = String(qty);
+        document.getElementById('selectedSeatsText').textContent = qty > 0 ? selectedSeats.join(', ') : 'Belum ada';
+        document.getElementById('serviceFeeDisplay').textContent = formatRupiah(serviceFee);
+        document.getElementById('totalPriceDisplay').textContent = formatRupiah(grandTotal);
+      }
+
+      function syncBookingControls() {
+        populateMovieDropdown();
+        populateCityDropdown();
+        populateCinemaDropdown();
+        renderDateButtons();
+        renderTimeSlots();
+        renderSeatMap();
+        updatePriceSummary();
+      }
+
+      selectMovieEl.addEventListener('change', (e) => {
+        selectedMovieId = e.target.value;
+        selectedSeats = [];
+        renderSeatMap();
+        updatePriceSummary();
+      });
+
+      selectCityEl.addEventListener('change', (e) => {
+        selectedCity = e.target.value;
+        selectedSeats = [];
+        populateCinemaDropdown();
+        renderSeatMap();
+        updatePriceSummary();
+      });
+
+      selectCinemaEl.addEventListener('change', (e) => {
+        selectedCinema = e.target.value;
+        selectedSeats = [];
+        renderSeatMap();
+        updatePriceSummary();
+      });
+
+      // ==================== CHECKOUT & SIMULASI PEMBAYARAN ====================
+      const checkoutModalEl = document.getElementById('checkoutModal');
+      const btnProceedCheckoutEl = document.getElementById('btnProceedCheckout');
+      const btnCloseCheckoutEl = document.getElementById('btnCloseCheckout');
+      const btnConfirmPaymentEl = document.getElementById('btnConfirmPayment');
+      const paymentInstructionBoxEl = document.getElementById('paymentInstructionBox');
+
+      function renderPaymentInstruction() {
+        paymentInstructionBoxEl.textContent = '';
+
+        const title = document.createElement('p');
+        title.className = 'font-bold text-white mb-1';
+
+        const desc = document.createElement('p');
+        desc.className = 'text-zinc-400 leading-relaxed';
+
+        if (selectedPaymentMethod === 'TRANSFER_BANK') {
+          title.textContent = 'Simulasi Virtual Account Bank (BCA / Mandiri)';
+          desc.textContent = 'Nomor VA Simulasi: 880192837465001 (a.n. HORRORFLIX DEMO). Klik tombol konfirmasi di bawah untuk menyelesaikan simulasi.';
+        } else if (selectedPaymentMethod === 'QRIS') {
+          title.textContent = 'Simulasi QRIS Instan (Scan Demo)';
+          desc.textContent = 'Kode QRIS Simulasi telah disiapkan untuk pembayaran instan tanpa biaya tambahan. Klik tombol konfirmasi untuk menerbitkan E-Ticket.';
+        } else {
+          title.textContent = 'Simulasi E-Wallet (GoPay / OVO / DANA)';
+          desc.textContent = 'Tagihan simulasi akan dikirim ke nomor WhatsApp terdaftar. Klik tombol konfirmasi untuk menyelesaikan transaksi demo.';
+        }
+
+        paymentInstructionBoxEl.append(title, desc);
+      }
+
+      document.querySelectorAll('.pay-method-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedPaymentMethod = btn.getAttribute('data-method');
+          document.querySelectorAll('.pay-method-btn').forEach(b => {
+            const active = b.getAttribute('data-method') === selectedPaymentMethod;
+            b.className = active
+              ? 'pay-method-btn px-3 py-2.5 rounded-xl border text-xs font-bold bg-[#690000]/60 border-[#FF1010] text-white cursor-pointer'
+              : 'pay-method-btn px-3 py-2.5 rounded-xl border text-xs font-bold bg-[#050505] border-zinc-700 text-zinc-300 cursor-pointer';
+          });
+          renderPaymentInstruction();
+        });
+      });
+
+      btnProceedCheckoutEl.addEventListener('click', () => {
+        if (selectedSeats.length === 0) {
+          showToast('Silakan pilih minimal 1 kursi bioskop terlebih dahulu.', 'warning');
+          return;
+        }
+        const movie = getCurrentMovie();
+        const total = (movie.price + SERVICE_FEE_PER_TICKET) * selectedSeats.length;
+
+        document.getElementById('coMovieTitle').textContent = movie.title;
+        document.getElementById('coScheduleInfo').textContent = `${selectedCinema} (${selectedCity}) • ${selectedDate} • ${selectedTimeSlot.time}`;
+        document.getElementById('coSeatsInfo').textContent = selectedSeats.join(', ');
+        document.getElementById('coTotalInfo').textContent = formatRupiah(total);
+
+        renderPaymentInstruction();
+        checkoutModalEl.classList.remove('hidden');
+        checkoutModalEl.classList.add('flex');
+      });
+
+      function closeCheckoutModal() {
+        checkoutModalEl.classList.add('hidden');
+        checkoutModalEl.classList.remove('flex');
+      }
+
+      btnCloseCheckoutEl.addEventListener('click', closeCheckoutModal);
+      checkoutModalEl.addEventListener('click', (e) => {
+        if (e.target === checkoutModalEl) closeCheckoutModal();
+      });
+
+      btnConfirmPaymentEl.addEventListener('click', () => {
+        const nameVal = sanitizeInput(document.getElementById('inputCustomerName').value);
+        const emailVal = sanitizeInput(document.getElementById('inputCustomerEmail').value);
+        const phoneVal = sanitizeInput(document.getElementById('inputCustomerPhone').value);
+
+        if (nameVal.length < 2) {
+          showToast('Mohon masukkan nama lengkap minimal 2 karakter.', 'warning');
+          document.getElementById('inputCustomerName').focus();
+          return;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(emailVal)) {
+          showToast('Format email tidak valid.', 'warning');
+          document.getElementById('inputCustomerEmail').focus();
+          return;
+        }
+
+        const phoneClean = phoneVal.replace(/[^0-9]/g, '');
+        if (phoneClean.length < 9 || phoneClean.length > 15) {
+          showToast('Nomor WhatsApp harus terdiri dari 9–15 digit angka.', 'warning');
+          document.getElementById('inputCustomerPhone').focus();
+          return;
+        }
+
+        const movie = getCurrentMovie();
+        const totalPaid = (movie.price + SERVICE_FEE_PER_TICKET) * selectedSeats.length;
+        const randomCode = Math.floor(1000 + Math.random() * 9000);
+        const bookingCode = `HFX-2026-${randomCode}`;
+
+        const newTicket = {
+          bookingCode,
+          movieTitle: movie.title,
+          ageRating: movie.ageRating,
+          city: selectedCity,
+          cinema: selectedCinema,
+          studio: selectedTimeSlot.studio,
+          date: selectedDate,
+          time: selectedTimeSlot.time,
+          seats: [...selectedSeats],
+          customerName: nameVal,
+          customerEmail: emailVal,
+          customerPhone: phoneClean,
+          paymentMethod: selectedPaymentMethod,
+          totalPaid,
+          createdAt: new Date().toLocaleString('id-ID')
+        };
+
+        const schedKey = getScheduleKey();
+        const existingBooked = userBookedSeatsMap[schedKey] || [];
+        userBookedSeatsMap[schedKey] = Array.from(new Set([...existingBooked, ...selectedSeats]));
+        saveStorageJson(STORAGE_BOOKED_SEATS_KEY, userBookedSeatsMap);
+
+        ticketHistory.unshift(newTicket);
+        saveStorageJson(STORAGE_TICKETS_KEY, ticketHistory);
+
+        selectedSeats = [];
+        updateTicketBadge();
+        renderSeatMap();
+        updatePriceSummary();
+        closeCheckoutModal();
+
+        showToast(`Simulasi berhasil! E-Ticket ${bookingCode} diterbitkan.`, 'success');
+        openTicketHistoryModal();
+      });
+
+      // ==================== E-TICKET DIGITAL & QR CODE GENERATOR ====================
+      const ticketHistoryModalEl = document.getElementById('ticketHistoryModal');
+      const ticketListContainerEl = document.getElementById('ticketListContainer');
+      const ticketCountBadgeEl = document.getElementById('ticketCountBadge');
+
+      function updateTicketBadge() {
+        ticketCountBadgeEl.textContent = String(ticketHistory.length);
+      }
+
+      function createDynamicQrSvg(seedText) {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', '0 0 84 84');
+        svg.setAttribute('class', 'w-24 h-24 rounded-lg bg-white p-1.5');
+        svg.setAttribute('aria-label', `QR Code ${seedText}`);
+
+        let hash = 0;
+        for (let i = 0; i < seedText.length; i += 1) {
+          hash = (hash * 31 + seedText.charCodeAt(i)) >>> 0;
+        }
+
+        const size = 12;
+        const cell = 7;
+
+        for (let r = 0; r < size; r += 1) {
+          for (let c = 0; c < size; c += 1) {
+            const isTopLeft = r < 3 && c < 3;
+            const isTopRight = r < 3 && c >= size - 3;
+            const isBottomLeft = r >= size - 3 && c < 3;
+
+            let fillCell = false;
+            if (isTopLeft || isTopRight || isBottomLeft) {
+              fillCell = true;
+            } else {
+              const bit = ((hash >> ((r * size + c) % 24)) ^ (r * 7 + c * 13)) & 1;
+              fillCell = bit === 1;
+            }
+
+            if (fillCell) {
+              const rect = document.createElementNS(svgNS, 'rect');
+              rect.setAttribute('x', String(c * cell));
+              rect.setAttribute('y', String(r * cell));
+              rect.setAttribute('width', String(cell - 0.8));
+              rect.setAttribute('height', String(cell - 0.8));
+              rect.setAttribute('fill', '#050505');
+              svg.appendChild(rect);
+            }
+          }
+        }
+        return svg;
+      }
+
+      function renderTicketHistory() {
+        ticketListContainerEl.textContent = '';
+
+        if (ticketHistory.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'text-center py-12 px-4 rounded-2xl bg-[#050505] border border-zinc-800';
+          const h = document.createElement('p');
+          h.className = 'font-horror text-lg font-bold text-white';
+          h.textContent = 'Belum Ada E-Ticket Tersimpan';
+          const p = document.createElement('p');
+          p.className = 'text-xs text-zinc-400 mt-1';
+          p.textContent = 'Pilih film horor dan kursi studio untuk menerbitkan tiket digital pertama Anda.';
+          empty.append(h, p);
+          ticketListContainerEl.appendChild(empty);
+          return;
+        }
+
+        ticketHistory.forEach(t => {
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl overflow-hidden border border-[#690000] bg-[#050505] shadow-xl';
+
+          const top = document.createElement('div');
+          top.className = 'bg-gradient-to-r from-[#690000] to-[#FF1010] px-5 py-3 flex items-center justify-between text-white';
+
+          const brandLbl = document.createElement('span');
+          brandLbl.className = 'font-horror text-xs sm:text-sm font-black tracking-wider';
+          brandLbl.textContent = 'HORRORFLIX E-TICKET';
+
+          const codeLbl = document.createElement('span');
+          codeLbl.className = 'px-2.5 py-0.5 rounded bg-black/40 text-xs font-mono font-bold';
+          codeLbl.textContent = t.bookingCode;
+
+          top.append(brandLbl, codeLbl);
+
+          const mid = document.createElement('div');
+          mid.className = 'p-5 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center';
+
+          const details = document.createElement('div');
+          details.className = 'sm:col-span-8 space-y-2';
+
+          const title = document.createElement('h4');
+          title.className = 'font-horror text-lg font-extrabold text-white';
+          title.textContent = t.movieTitle;
+
+          const loc = document.createElement('p');
+          loc.className = 'text-xs text-zinc-300 font-semibold';
+          loc.textContent = `${t.cinema} (${t.city}) • ${t.studio}`;
+
+          const gridMeta = document.createElement('div');
+          gridMeta.className = 'grid grid-cols-3 gap-2 pt-2 text-xs';
+
+          const m1 = document.createElement('div');
+          const m1Lbl = document.createElement('span');
+          m1Lbl.className = 'text-zinc-500 block';
+          m1Lbl.textContent = 'Tanggal';
+          const m1v = document.createElement('strong');
+          m1v.className = 'text-zinc-200';
+          m1v.textContent = t.date;
+          m1.append(m1Lbl, m1v);
+
+          const m2 = document.createElement('div');
+          const m2Lbl = document.createElement('span');
+          m2Lbl.className = 'text-zinc-500 block';
+          m2Lbl.textContent = 'Jam';
+          const m2v = document.createElement('strong');
+          m2v.className = 'text-zinc-200';
+          m2v.textContent = t.time;
+          m2.append(m2Lbl, m2v);
+
+          const m3 = document.createElement('div');
+          const m3Lbl = document.createElement('span');
+          m3Lbl.className = 'text-zinc-500 block';
+          m3Lbl.textContent = 'Kursi';
+          const m3v = document.createElement('strong');
+          m3v.className = 'text-[#FF1010] font-extrabold';
+          m3v.textContent = t.seats.join(', ');
+          m3.append(m3Lbl, m3v);
+
+          gridMeta.append(m1, m2, m3);
+
+          const buyerInfo = document.createElement('p');
+          buyerInfo.className = 'text-[11px] text-zinc-400 pt-1';
+          buyerInfo.textContent = `Pemesan: ${t.customerName} • Status: SIMULASI LUNAS (${formatRupiah(t.totalPaid)})`;
+
+          details.append(title, loc, gridMeta, buyerInfo);
+
+          const qrCol = document.createElement('div');
+          qrCol.className = 'sm:col-span-4 flex flex-col items-center justify-center border-t sm:border-t-0 sm:border-l border-dashed border-zinc-800 pt-3 sm:pt-0 sm:pl-4';
+          qrCol.appendChild(createDynamicQrSvg(t.bookingCode));
+
+          const scanNote = document.createElement('span');
+          scanNote.className = 'text-[10px] text-zinc-400 mt-1.5 font-mono';
+          scanNote.textContent = 'SCAN AT GATE';
+          qrCol.appendChild(scanNote);
+
+          mid.append(details, qrCol);
+          card.append(top, mid);
+          ticketListContainerEl.appendChild(card);
+        });
+      }
+
+      function openTicketHistoryModal() {
+        renderTicketHistory();
+        ticketHistoryModalEl.classList.remove('hidden');
+        ticketHistoryModalEl.classList.add('flex');
+      }
+
+      function closeTicketHistoryModal() {
+        ticketHistoryModalEl.classList.add('hidden');
+        ticketHistoryModalEl.classList.remove('flex');
+      }
+
+      document.getElementById('btnOpenHistory').addEventListener('click', openTicketHistoryModal);
+      document.getElementById('btnNavTickets').addEventListener('click', openTicketHistoryModal);
+      document.getElementById('btnFooterTickets').addEventListener('click', openTicketHistoryModal);
+      document.getElementById('btnMobileTickets').addEventListener('click', () => {
+        mobileMenuDrawerEl.classList.add('hidden');
+        openTicketHistoryModal();
+      });
+      document.getElementById('btnCloseHistory').addEventListener('click', closeTicketHistoryModal);
+      ticketHistoryModalEl.addEventListener('click', (e) => {
+        if (e.target === ticketHistoryModalEl) closeTicketHistoryModal();
+      });
+
+      // ==================== MODAL KODE TERPISAH (4 BERKAS) & PANDUAN DEPLOY ====================
+      const MODULAR_SNIPPETS = {
+        'vercel.json': `{
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://cdn.tailwindcss.com; style-src 'self' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains; preload" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        { "key": "Cross-Origin-Resource-Policy", "value": "same-origin" }
+      ]
+    }
+  ]
+}`,
+        'index.html': `<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>HORRORFLIX TICKETS | Ultra Dark Horror Cinema</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#050505] text-zinc-100">
+  <!-- Struktur lengkap dapat disalin dari berkas HTML utama dengan memisahkan style & script ke style.css serta app.js -->
+  <script src="app.js" defer><\/script>
+</body>
+</html>`,
+        'style.css': `:root {
+  --void-black: #050505;
+  --blood-maroon: #690000;
+  --neon-crimson: #FF1010;
+}
+body {
+  background-color: var(--void-black);
+  color: #F4F4F5;
+  overflow-x: hidden;
+}
+.glow-neon {
+  box-shadow: 0 0 22px rgba(255, 16, 16, 0.38), 0 0 8px rgba(105, 0, 0, 0.9);
+}
+.glow-blood {
+  box-shadow: 0 12px 44px rgba(105, 0, 0, 0.52);
+}`,
+        'app.js': `'use strict';
+// Seluruh logika interaktif HORRORFLIX TICKETS (Katalog Film + Manajer Poster & Tambah Film,
+// Filter & Pencarian Real-Time, Denah Kursi, E-Ticket QR SVG, & LocalStorage)
+// menggunakan DOM API aman (textContent / createElement) tanpa innerHTML dinamis.`
+      };
+
+      const codeDeployModalEl = document.getElementById('codeDeployModal');
+      const codeViewerWrapEl = document.getElementById('codeViewerWrap');
+      const deployGuideWrapEl = document.getElementById('deployGuideWrap');
+      const modularCodeDisplayEl = document.getElementById('modularCodeDisplay');
+      const activeFileNameLabelEl = document.getElementById('activeFileNameLabel');
+      let currentCodeTab = 'vercel.json';
+
+      function renderCodeDeployTab(tabKey) {
+        currentCodeTab = tabKey;
+        document.querySelectorAll('.code-tab-btn').forEach(btn => {
+          const isAct = btn.getAttribute('data-codetab') === tabKey;
+          btn.className = isAct
+            ? 'code-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs font-extrabold bg-[#690000] text-white border-t border-x border-[#FF1010] cursor-pointer'
+            : 'code-tab-btn px-3.5 py-2.5 rounded-t-xl text-xs font-bold bg-[#050505] text-zinc-400 hover:text-white border-t border-x border-zinc-800 cursor-pointer';
+        });
+
+        if (tabKey === 'panduan') {
+          codeViewerWrapEl.classList.add('hidden');
+          deployGuideWrapEl.classList.remove('hidden');
+        } else {
+          deployGuideWrapEl.classList.add('hidden');
+          codeViewerWrapEl.classList.remove('hidden');
+          activeFileNameLabelEl.textContent = tabKey;
+          modularCodeDisplayEl.textContent = MODULAR_SNIPPETS[tabKey] || '';
+        }
+      }
+
+      function openCodeDeployModal(defaultTab) {
+        renderCodeDeployTab(defaultTab || 'vercel.json');
+        codeDeployModalEl.classList.remove('hidden');
+        codeDeployModalEl.classList.add('flex');
+      }
+
+      function closeCodeDeployModal() {
+        codeDeployModalEl.classList.add('hidden');
+        codeDeployModalEl.classList.remove('flex');
+      }
+
+      document.querySelectorAll('.code-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          renderCodeDeployTab(btn.getAttribute('data-codetab'));
+        });
+      });
+
+      document.getElementById('btnCopyActiveCode').addEventListener('click', () => {
+        const textToCopy = modularCodeDisplayEl.textContent;
+        const temp = document.createElement('textarea');
+        temp.value = textToCopy;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast(`Isi berkas ${currentCodeTab} berhasil disalin!`, 'success');
+        } catch (err) {
+          showToast('Gagal menyalin otomatis, silakan salin teks secara manual.', 'warning');
+        }
+        document.body.removeChild(temp);
+      });
+
+      document.getElementById('btnOpenCodeModal').addEventListener('click', () => openCodeDeployModal('vercel.json'));
+      document.getElementById('btnBannerOpenCode').addEventListener('click', () => openCodeDeployModal('panduan'));
+      document.getElementById('btnFooterCode').addEventListener('click', () => openCodeDeployModal('vercel.json'));
+      document.getElementById('btnMobileCodeDeploy').addEventListener('click', () => {
+        mobileMenuDrawerEl.classList.add('hidden');
+        openCodeDeployModal('vercel.json');
+      });
+      document.getElementById('btnCloseCodeModal').addEventListener('click', closeCodeDeployModal);
+      codeDeployModalEl.addEventListener('click', (e) => {
+        if (e.target === codeDeployModalEl) closeCodeDeployModal();
+      });
+
+      // ==================== TOAST NOTIFIKASI & NAVIGASI MOBILE ====================
+      const toastStackEl = document.getElementById('toastStack');
+
+      function showToast(message, type) {
+        const toast = document.createElement('div');
+        const palette =
+          type === 'warning'
+            ? 'bg-amber-600 text-white border-amber-400'
+            : type === 'info'
+            ? 'bg-[#690000] text-white border-[#FF1010]'
+            : 'bg-emerald-700 text-white border-emerald-400';
+
+        toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-2xl text-xs sm:text-sm font-bold transition-all duration-300 ${palette}`;
+        toast.textContent = message;
+        toastStackEl.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      searchMovieInputEl.addEventListener('input', (e) => {
+        searchKeyword = e.target.value;
+        renderMovies();
+      });
+
+      function resetCatalogFilters() {
+        activeGenre = 'Semua';
+        searchKeyword = '';
+        searchMovieInputEl.value = '';
+        renderGenreFilters();
+        renderMovies();
+      }
+
+      btnResetMoviesEl.addEventListener('click', resetCatalogFilters);
+      btnEmptyResetEl.addEventListener('click', resetCatalogFilters);
+
+      document.getElementById('btnHeroBuy').addEventListener('click', () => {
+        selectedMovieId = DEFAULT_MOVIES[0].id;
+        selectedSeats = [];
+        syncBookingControls();
+        document.getElementById('jadwal-section').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('btnHeroDetail').addEventListener('click', () => {
+        openMovieDetail(DEFAULT_MOVIES[0]);
+      });
+
+      const btnMobileMenuEl = document.getElementById('btnMobileMenu');
+      const mobileMenuDrawerEl = document.getElementById('mobileMenuDrawer');
+      const iconOpenMenuEl = document.getElementById('iconOpenMenu');
+      const iconCloseMenuEl = document.getElementById('iconCloseMenu');
+
+      btnMobileMenuEl.addEventListener('click', () => {
+        const hidden = mobileMenuDrawerEl.classList.toggle('hidden');
+        btnMobileMenuEl.setAttribute('aria-expanded', String(!hidden));
+        iconOpenMenuEl.classList.toggle('hidden', !hidden);
+        iconCloseMenuEl.classList.toggle('hidden', hidden);
+      });
+
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenuDrawerEl.classList.add('hidden');
+          btnMobileMenuEl.setAttribute('aria-expanded', 'false');
+          iconOpenMenuEl.classList.remove('hidden');
+          iconCloseMenuEl.classList.add('hidden');
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCatalogManagerModal();
+          closeMovieDetail();
+          closeCheckoutModal();
+          closeTicketHistoryModal();
+          closeCodeDeployModal();
+        }
+      });
+
+      function refreshHeroPoster() {
+        const heroPosterContainerEl = document.getElementById('heroPosterContainer');
+        heroPosterContainerEl.textContent = '';
+        heroPosterContainerEl.appendChild(createPosterMediaElement(DEFAULT_MOVIES[0]));
+      }
+
+      function refreshAllMovieViews() {
+        refreshHeroPoster();
+        renderMovies();
+        populateMovieDropdown();
+        if (!catalogManagerModalEl.classList.contains('hidden')) {
+          renderManagerPosterList();
+        }
+      }
+
+      // ==================== INISIALISASI APLIKASI ====================
+      startIntroLoader();
+      initDustParticlesCanvas();
+      refreshHeroPoster();
+      renderGenreFilters();
+      renderMovies();
+      syncBookingControls();
+      updateTicketBadge();
+    })();
+  </script>
+</body>
+</html>
